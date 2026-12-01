@@ -1,0 +1,264 @@
+---
+layout: layouts/base.njk
+langKey: en
+active: contact
+path: contact.html
+title: "Contact - Luís Otoni | Get in Touch"
+description: "Get in touch with Luís Otoni for Microsoft Azure, Microsoft 365, and Power Platform consulting. Let's discuss your next project."
+keywords: "Contact, Microsoft Consulting, Azure, Microsoft 365, Power Platform"
+jsonld: |
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+          {
+              "@type": "Question",
+              "name": "How long does it take to receive a response?",
+              "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "I try to respond to all emails within 24 business hours. For urgent projects, please indicate this in the subject line."
+              }
+          },
+          {
+              "@type": "Question",
+              "name": "Do you serve international clients?",
+              "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes! I work 100% remotely and serve clients in any timezone. I'm based in São Paulo (GMT-3), but I have flexibility for meetings at times that work for you. For projects in Brazil, I can also make on-site visits when necessary."
+              }
+          },
+          {
+              "@type": "Question",
+              "name": "How does the consulting process work?",
+              "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We start with an initial meeting to understand your needs. Then, I prepare a detailed proposal with scope, timeline, and investment. After approval, we start the project."
+              }
+          },
+          {
+              "@type": "Question",
+              "name": "Do you offer post-implementation support?",
+              "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, all my projects include a post-implementation support period. I also offer ongoing support contracts for clients who want long-term partnership."
+              }
+          }
+      ]
+  }
+  </script>
+---
+<section class="hero" style="min-height: 40vh;">
+    <div class="container">
+        <div class="hero-content animate-on-scroll text-center">
+            <h1>Get in Touch</h1>
+            <p class="hero-description">
+                Let's talk about how I can help your business
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Book (Calendly) -->
+<section class="section-alt-bg">
+    <div class="container-narrow">
+        <div class="card text-center animate-on-scroll" style="padding:3rem 2rem;">
+            <div class="card-icon">📅</div>
+            <h2 class="section-title" style="margin-bottom:1rem;">Prefer to book directly?</h2>
+            <p class="card-text" style="max-width:520px;margin:0 auto 2rem;">
+                Schedule a free 30-minute discovery call. No commitment —
+                you'll walk away with clear direction on next steps.
+            </p>
+            <a href="{{ site.en.calendlyUrl }}" target="_blank" rel="noopener" class="btn btn-primary">
+                📅 Book a Discovery Call
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form -->
+<section>
+    <div class="container-narrow">
+        <div class="section-header">
+            <h2 class="section-title">Or Send a Message</h2>
+            <p class="section-subtitle">
+                Prefer to write first? Fill out the form below and I'll get back to you within 24 business hours.
+            </p>
+        </div>
+
+        <div id="form-success" class="form-success animate-on-scroll" style="display:none;">
+            <p><strong>✅ Message sent successfully!</strong> Thanks for reaching out — I'll reply soon.</p>
+        </div>
+
+        <form id="contact-form" class="contact-form animate-on-scroll" action="https://formsubmit.co/luisotoni@outlook.com" method="POST">
+            <input type="hidden" name="_subject" value="New contact via luisotoni.github.io">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://luisotoni.github.io/en/contact.html?enviado=1">
+            <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="name">Name</label>
+                    <input class="form-input" type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-input" type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="subject">Subject</label>
+                <input class="form-input" type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-textarea" id="message" name="message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section>
+    <div class="container-narrow">
+        <div class="section-header">
+            <h2 class="section-title">Or Reach Out Directly</h2>
+            <p class="section-subtitle">
+                Prefer another channel? I'm also available here.
+            </p>
+        </div>
+
+        <div class="grid grid-2">
+            <a href="mailto:luisotoni@outlook.com" class="card card-hover animate-on-scroll text-center">
+                <div class="card-icon">✉️</div>
+                <h3 class="card-title">Email</h3>
+                <p class="card-text">luisotoni@outlook.com</p>
+            </a>
+
+            <a href="https://linkedin.com/in/luisotoni" target="_blank" rel="noopener" class="card card-hover animate-on-scroll text-center">
+                <div class="card-icon">💼</div>
+                <h3 class="card-title">LinkedIn</h3>
+                <p class="card-text">linkedin.com/in/luisotoni</p>
+            </a>
+
+            <a href="https://github.com/luisotoni" target="_blank" rel="noopener" class="card card-hover animate-on-scroll text-center">
+                <div class="card-icon">🐙</div>
+                <h3 class="card-title">GitHub</h3>
+                <p class="card-text">github.com/luisotoni</p>
+            </a>
+
+            <div class="card animate-on-scroll text-center">
+                <div class="card-icon">🌍</div>
+                <h3 class="card-title">Global Service</h3>
+                <p class="card-text">Based in São Paulo (GMT-3)<br>Remote work worldwide</p>
+            </div>
+        </div>
+
+        <div class="card animate-on-scroll text-center mt-4">
+            <div class="card-icon">🟢</div>
+            <h3 class="card-title">Availability</h3>
+            <p class="card-text">
+                Currently accepting new consulting and implementation projects.<br>
+                Typical response time: within 24 hours on business days.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Why Contact Me -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Contact Me?</h2>
+        </div>
+
+        <div class="grid grid-3">
+            <div class="card animate-on-scroll text-center">
+                <div class="card-icon">💡</div>
+                <h3 class="card-title">Specialized Consulting</h3>
+                <p class="card-text">
+                    Hands-on experience in Microsoft projects of various sizes and complexities.
+                </p>
+            </div>
+
+            <div class="card animate-on-scroll text-center">
+                <div class="card-icon">🚀</div>
+                <h3 class="card-title">Proven Results</h3>
+                <p class="card-text">
+                    Track record of successful projects with measurable ROI and satisfied clients.
+                </p>
+            </div>
+
+            <div class="card animate-on-scroll text-center">
+                <div class="card-icon">🤝</div>
+                <h3 class="card-title">Long-Term Partnership</h3>
+                <p class="card-text">
+                    Not just a project, but an ongoing partnership to evolve your infrastructure.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section>
+    <div class="container-narrow">
+        <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <details class="faq-item animate-on-scroll">
+            <summary class="faq-question">How long does it take to receive a response?</summary>
+            <p class="faq-answer">
+                I try to respond to all emails within 24 business hours. For urgent projects,
+                please indicate this in the subject line.
+            </p>
+        </details>
+
+        <details class="faq-item animate-on-scroll">
+            <summary class="faq-question">Do you serve international clients?</summary>
+            <p class="faq-answer">
+                Yes! I work 100% remotely and serve clients in any timezone.
+                I'm based in São Paulo (GMT-3), but I have flexibility for meetings
+                at times that work for you. For projects in Brazil, I can also
+                make on-site visits when necessary.
+            </p>
+        </details>
+
+        <details class="faq-item animate-on-scroll">
+            <summary class="faq-question">How does the consulting process work?</summary>
+            <p class="faq-answer">
+                We start with an initial meeting to understand your needs. Then, I prepare a detailed
+                proposal with scope, timeline, and investment. After approval, we start the project.
+            </p>
+        </details>
+
+        <details class="faq-item animate-on-scroll">
+            <summary class="faq-question">Do you offer post-implementation support?</summary>
+            <p class="faq-answer">
+                Yes, all my projects include a post-implementation support period. I also offer
+                ongoing support contracts for clients who want long-term partnership.
+            </p>
+        </details>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section>
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Ready to Get Started?</h2>
+            <p class="section-subtitle">
+                Get in touch and let's discuss how I can help your company.
+            </p>
+            <a href="mailto:luisotoni@outlook.com" class="btn btn-primary">
+                Send Email
+            </a>
+        </div>
+    </div>
+</section>
