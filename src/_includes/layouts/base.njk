@@ -42,11 +42,11 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
     <!-- Preload Critical Resources -->
-    <link rel="preload" href="{{ site[langKey].assetPrefix }}css/style.min.css" as="style">
-    <link rel="preload" href="{{ site[langKey].assetPrefix }}js/main.min.js" as="script">
+    <link rel="preload" href="{{ site[langKey].assetPrefix }}{{ root }}css/style.min.css" as="style">
+    <link rel="preload" href="{{ site[langKey].assetPrefix }}{{ root }}js/main.min.js" as="script">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ site[langKey].assetPrefix }}css/style.min.css">
+    <link rel="stylesheet" href="{{ site[langKey].assetPrefix }}{{ root }}css/style.min.css">
 
     {% if jsonld %}{{ jsonld | safe }}{% endif %}
 </head>
@@ -54,26 +54,27 @@
     <!-- Header -->
     <header>
         <nav class="container" role="navigation" aria-label="{{ site[langKey].mainNavLabel }}">
-            <a href="index.html" class="logo">⚡ Luís Otoni</a>
+            <a href="{{ root }}index.html" class="logo">⚡ Luís Otoni</a>
 
             <div class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="index.html" {% if active == 'home' %}class="active"{% endif %}>{{ site[langKey].nav.home }}</a></li>
-                    <li><a href="about.html" {% if active == 'about' %}class="active"{% endif %}>{{ site[langKey].nav.about }}</a></li>
-                    <li><a href="cases.html" {% if active == 'cases' %}class="active"{% endif %}>{{ site[langKey].nav.cases }}</a></li>
+                    <li><a href="{{ root }}index.html" {% if active == 'home' %}class="active"{% endif %}>{{ site[langKey].nav.home }}</a></li>
+                    <li><a href="{{ root }}about.html" {% if active == 'about' %}class="active"{% endif %}>{{ site[langKey].nav.about }}</a></li>
+                    <li><a href="{{ root }}cases.html" {% if active == 'cases' %}class="active"{% endif %}>{{ site[langKey].nav.cases }}</a></li>
                     <li class="dropdown">
-                        <a href="services.html" {% if active == 'services' %}class="active"{% endif %}>{{ site[langKey].nav.services }}</a>
+                        <a href="{{ root }}services.html" {% if active == 'services' or inServices %}class="active"{% endif %}>{{ site[langKey].nav.services }}</a>
                         <ul class="dropdown-menu">
-                            <li><a href="services/azure-consulting.html"><span class="dropdown-icon">☁️</span> {{ site[langKey].serviceLinks.azure }}</a></li>
-                            <li><a href="services/m365-implementation.html"><span class="dropdown-icon">📊</span> {{ site[langKey].serviceLinks.m365 }}</a></li>
-                            <li><a href="services/power-platform.html"><span class="dropdown-icon">⚡</span> {{ site[langKey].serviceLinks.power }}</a></li>
-                            <li><a href="services/security-compliance.html"><span class="dropdown-icon">🔒</span> {{ site[langKey].serviceLinks.security }}</a></li>
-                            <li><a href="services/cloud-architecture.html"><span class="dropdown-icon">🔄</span> {{ site[langKey].serviceLinks.cloud }}</a></li>
-                            <li><a href="services/training.html"><span class="dropdown-icon">🎓</span> {{ site[langKey].serviceLinks.training }}</a></li>
+                            {% if inServices %}{% set svc = "" %}{% else %}{% set svc %}{{ root }}services/{% endset %}{% endif %}
+                            <li><a href="{{ svc }}azure-consulting.html"><span class="dropdown-icon">☁️</span> {{ site[langKey].serviceLinks.azure }}</a></li>
+                            <li><a href="{{ svc }}m365-implementation.html"><span class="dropdown-icon">📊</span> {{ site[langKey].serviceLinks.m365 }}</a></li>
+                            <li><a href="{{ svc }}power-platform.html"><span class="dropdown-icon">⚡</span> {{ site[langKey].serviceLinks.power }}</a></li>
+                            <li><a href="{{ svc }}security-compliance.html"><span class="dropdown-icon">🔒</span> {{ site[langKey].serviceLinks.security }}</a></li>
+                            <li><a href="{{ svc }}cloud-architecture.html"><span class="dropdown-icon">🔄</span> {{ site[langKey].serviceLinks.cloud }}</a></li>
+                            <li><a href="{{ svc }}training.html"><span class="dropdown-icon">🎓</span> {{ site[langKey].serviceLinks.training }}</a></li>
                         </ul>
                     </li>
-                    <li><a href="blog.html" {% if active == 'blog' %}class="active"{% endif %}>{{ site[langKey].nav.blog }}</a></li>
-                    <li class="nav-cta"><a href="contact.html" {% if active == 'contact' %}class="active"{% endif %}>{{ site[langKey].nav.contact }}</a></li>
+                    <li><a href="{{ root }}blog.html" {% if active == 'blog' %}class="active"{% endif %}>{{ site[langKey].nav.blog }}</a></li>
+                    <li class="nav-cta"><a href="{{ root }}contact.html" {% if active == 'contact' %}class="active"{% endif %}>{{ site[langKey].nav.contact }}</a></li>
                 </ul>
 
                 <div class="nav-controls">
@@ -82,18 +83,19 @@
                     </button>
 
                     <select id="language-selector" aria-label="{{ site[langKey].languageSelectorLabel }}" onchange="window.location.href=this.value">
+                        {% set crossRoot %}{{ site[langKey].assetPrefix }}{{ root }}{% endset %}
                         {% if langKey == 'pt' %}
-                        <option value="{{ path }}" selected>Português</option>
-                        <option value="en/{{ path }}">English</option>
-                        <option value="es/{{ path }}">Español</option>
+                        <option value="{{ path | basename }}" selected>Português</option>
+                        <option value="{{ crossRoot }}en/{{ path }}">English</option>
+                        <option value="{{ crossRoot }}es/{{ path }}">Español</option>
                         {% elif langKey == 'en' %}
-                        <option value="../{{ path }}">Português</option>
-                        <option value="{{ path }}" selected>English</option>
-                        <option value="../es/{{ path }}">Español</option>
+                        <option value="{{ crossRoot }}{{ path }}">Português</option>
+                        <option value="{{ path | basename }}" selected>English</option>
+                        <option value="{{ crossRoot }}es/{{ path }}">Español</option>
                         {% else %}
-                        <option value="../{{ path }}">Português</option>
-                        <option value="../en/{{ path }}">English</option>
-                        <option value="{{ path }}" selected>Español</option>
+                        <option value="{{ crossRoot }}{{ path }}">Português</option>
+                        <option value="{{ crossRoot }}en/{{ path }}">English</option>
+                        <option value="{{ path | basename }}" selected>Español</option>
                         {% endif %}
                     </select>
                 </div>
@@ -130,28 +132,28 @@
                 <div class="footer-section">
                     <h3>{{ site[langKey].footer.servicesHeading }}</h3>
                     <ul class="footer-links">
-                        <li><a href="services/azure-consulting.html">☁️ {{ site[langKey].serviceLinks.azure }}</a></li>
-                        <li><a href="services/m365-implementation.html">📊 {{ site[langKey].serviceLinks.m365 }}</a></li>
-                        <li><a href="services/power-platform.html">⚡ {{ site[langKey].serviceLinks.power }}</a></li>
-                        <li><a href="services/security-compliance.html">🔒 {{ site[langKey].serviceLinks.security }}</a></li>
-                        <li><a href="services/cloud-architecture.html">🔄 {{ site[langKey].serviceLinks.cloud }}</a></li>
-                        <li><a href="services/training.html">🎓 {{ site[langKey].serviceLinks.training }}</a></li>
+                        <li><a href="{{ svc }}azure-consulting.html">☁️ {{ site[langKey].serviceLinks.azure }}</a></li>
+                        <li><a href="{{ svc }}m365-implementation.html">📊 {{ site[langKey].serviceLinks.m365 }}</a></li>
+                        <li><a href="{{ svc }}power-platform.html">⚡ {{ site[langKey].serviceLinks.power }}</a></li>
+                        <li><a href="{{ svc }}security-compliance.html">🔒 {{ site[langKey].serviceLinks.security }}</a></li>
+                        <li><a href="{{ svc }}cloud-architecture.html">🔄 {{ site[langKey].serviceLinks.cloud }}</a></li>
+                        <li><a href="{{ svc }}training.html">🎓 {{ site[langKey].serviceLinks.training }}</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
                     <h3>{{ site[langKey].footer.casesHeading }}</h3>
                     <ul class="footer-links">
-                        <li><a href="cases.html">{{ site[langKey].footer.viewProjects }}</a></li>
-                        <li><a href="blog.html">Blog</a></li>
-                        <li><a href="about.html">{{ site[langKey].nav.about }}</a></li>
+                        <li><a href="{{ root }}cases.html">{{ site[langKey].footer.viewProjects }}</a></li>
+                        <li><a href="{{ root }}blog.html">Blog</a></li>
+                        <li><a href="{{ root }}about.html">{{ site[langKey].nav.about }}</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
                     <h3>{{ site[langKey].footer.contactHeading }}</h3>
                     <ul class="footer-links">
-                        <li><a href="contact.html">{{ site[langKey].footer.talkToMe }}</a></li>
+                        <li><a href="{{ root }}contact.html">{{ site[langKey].footer.talkToMe }}</a></li>
                         <li><a href="mailto:{{ site.social.email }}">Email</a></li>
                         <li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
                     </ul>
@@ -165,6 +167,6 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="{{ site[langKey].assetPrefix }}js/main.min.js"></script>
+    <script src="{{ site[langKey].assetPrefix }}{{ root }}js/main.min.js"></script>
 </body>
 </html>
