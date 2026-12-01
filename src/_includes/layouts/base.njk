@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="{{ site[langKey].lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO Meta Tags -->
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    {% if keywords %}<meta name="keywords" content="{{ keywords }}">{% endif %}
+    <meta name="author" content="Luís Otoni">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luisotoni.github.io/{{ site[langKey].dir }}{{ path | urlPath }}">
+    <meta property="og:title" content="{{ ogTitle or title }}">
+    <meta property="og:description" content="{{ ogDescription or description }}">
+    <meta property="og:image" content="https://luisotoni.github.io/images/og-image.jpg">
+    {% if site[langKey].ogLocale %}<meta property="og:locale" content="{{ site[langKey].ogLocale }}">{% endif %}
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://luisotoni.github.io/{{ site[langKey].dir }}{{ path | urlPath }}">
+    <meta property="twitter:title" content="{{ ogTitle or title }}">
+    <meta property="twitter:description" content="{{ ogDescription or description }}">
+    <meta property="twitter:image" content="https://luisotoni.github.io/images/twitter-image.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://luisotoni.github.io/{{ site[langKey].dir }}{{ path | urlPath }}">
+
+    <!-- Hreflang Tags -->
+    <link rel="alternate" hreflang="pt-BR" href="https://luisotoni.github.io/{{ path | urlPath }}" />
+    <link rel="alternate" hreflang="en" href="https://luisotoni.github.io/en/{{ path | urlPath }}" />
+    <link rel="alternate" hreflang="es" href="https://luisotoni.github.io/es/{{ path | urlPath }}" />
+    <link rel="alternate" hreflang="x-default" href="https://luisotoni.github.io/{{ path | urlPath }}" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="{{ site[langKey].assetPrefix }}css/style.min.css" as="style">
+    <link rel="preload" href="{{ site[langKey].assetPrefix }}js/main.min.js" as="script">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ site[langKey].assetPrefix }}css/style.min.css">
+
+    {% if jsonld %}{{ jsonld | safe }}{% endif %}
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container" role="navigation" aria-label="{{ site[langKey].mainNavLabel }}">
+            <a href="index.html" class="logo">⚡ Luís Otoni</a>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" {% if active == 'home' %}class="active"{% endif %}>{{ site[langKey].nav.home }}</a></li>
+                    <li><a href="about.html" {% if active == 'about' %}class="active"{% endif %}>{{ site[langKey].nav.about }}</a></li>
+                    <li><a href="cases.html" {% if active == 'cases' %}class="active"{% endif %}>{{ site[langKey].nav.cases }}</a></li>
+                    <li class="dropdown">
+                        <a href="services.html" {% if active == 'services' %}class="active"{% endif %}>{{ site[langKey].nav.services }}</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="services/azure-consulting.html"><span class="dropdown-icon">☁️</span> {{ site[langKey].serviceLinks.azure }}</a></li>
+                            <li><a href="services/m365-implementation.html"><span class="dropdown-icon">📊</span> {{ site[langKey].serviceLinks.m365 }}</a></li>
+                            <li><a href="services/power-platform.html"><span class="dropdown-icon">⚡</span> {{ site[langKey].serviceLinks.power }}</a></li>
+                            <li><a href="services/security-compliance.html"><span class="dropdown-icon">🔒</span> {{ site[langKey].serviceLinks.security }}</a></li>
+                            <li><a href="services/cloud-architecture.html"><span class="dropdown-icon">🔄</span> {{ site[langKey].serviceLinks.cloud }}</a></li>
+                            <li><a href="services/training.html"><span class="dropdown-icon">🎓</span> {{ site[langKey].serviceLinks.training }}</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="blog.html" {% if active == 'blog' %}class="active"{% endif %}>{{ site[langKey].nav.blog }}</a></li>
+                    <li class="nav-cta"><a href="contact.html" {% if active == 'contact' %}class="active"{% endif %}>{{ site[langKey].nav.contact }}</a></li>
+                </ul>
+
+                <div class="nav-controls">
+                    <button id="theme-toggle" aria-label="{{ site[langKey].themeToggleLabel }}">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+
+                    <select id="language-selector" aria-label="{{ site[langKey].languageSelectorLabel }}" onchange="window.location.href=this.value">
+                        {% if langKey == 'pt' %}
+                        <option value="{{ path }}" selected>Português</option>
+                        <option value="en/{{ path }}">English</option>
+                        <option value="es/{{ path }}">Español</option>
+                        {% elif langKey == 'en' %}
+                        <option value="../{{ path }}">Português</option>
+                        <option value="{{ path }}" selected>English</option>
+                        <option value="../es/{{ path }}">Español</option>
+                        {% else %}
+                        <option value="../{{ path }}">Português</option>
+                        <option value="../en/{{ path }}">English</option>
+                        <option value="{{ path }}" selected>Español</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+
+            <button id="mobile-menu-btn" aria-label="{{ site[langKey].mobileMenuLabel }}">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {{ content | safe }}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Luís Otoni</h3>
+                    <p>{{ site[langKey].footer.tagline }}</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">{{ site[langKey].footer.stack }}</p>
+                    <div class="footer-social mt-3">
+                        <a href="{{ site.social.linkedin }}" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+                        <a href="{{ site.social.github }}" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
+                        <a href="mailto:{{ site.social.email }}" class="social-icon" aria-label="Email">✉️</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>{{ site[langKey].footer.servicesHeading }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="services/azure-consulting.html">☁️ {{ site[langKey].serviceLinks.azure }}</a></li>
+                        <li><a href="services/m365-implementation.html">📊 {{ site[langKey].serviceLinks.m365 }}</a></li>
+                        <li><a href="services/power-platform.html">⚡ {{ site[langKey].serviceLinks.power }}</a></li>
+                        <li><a href="services/security-compliance.html">🔒 {{ site[langKey].serviceLinks.security }}</a></li>
+                        <li><a href="services/cloud-architecture.html">🔄 {{ site[langKey].serviceLinks.cloud }}</a></li>
+                        <li><a href="services/training.html">🎓 {{ site[langKey].serviceLinks.training }}</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>{{ site[langKey].footer.casesHeading }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="cases.html">{{ site[langKey].footer.viewProjects }}</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">{{ site[langKey].nav.about }}</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>{{ site[langKey].footer.contactHeading }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">{{ site[langKey].footer.talkToMe }}</a></li>
+                        <li><a href="mailto:{{ site.social.email }}">Email</a></li>
+                        <li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="copyright-year">2026</span> Luís Otoni. {{ site[langKey].footer.rights }}.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ site[langKey].assetPrefix }}js/main.min.js"></script>
+</body>
+</html>

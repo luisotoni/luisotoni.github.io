@@ -1,0 +1,38 @@
+module.exports = function (eleventyConfig) {
+    // Shared static assets live at the repo root (unchanged by this migration)
+    // so both the legacy HTML files and the new Eleventy build can use them.
+    eleventyConfig.addPassthroughCopy("css");
+    eleventyConfig.addPassthroughCopy("js");
+    eleventyConfig.addPassthroughCopy("images");
+    eleventyConfig.addPassthroughCopy("favicon.svg");
+    eleventyConfig.addPassthroughCopy("robots.txt");
+    eleventyConfig.addPassthroughCopy("Profile.pdf");
+    eleventyConfig.addPassthroughCopy("googled3a1350f7cab44a3.html");
+
+    // The homepage's canonical/OG/hreflang URL is the clean root ("" ->
+    // https://.../ ), not https://.../index.html - every other page keeps
+    // its real filename.
+    eleventyConfig.addFilter("urlPath", function (path) {
+        return path === "index.html" ? "" : path;
+    });
+
+    // The legacy site uses flat per-language file trees (about.html,
+    // en/about.html, ...), not Eleventy's default pretty permalinks
+    // (about/index.html). Every page's front matter already carries the
+    // language-relative `path` and the per-language `dir` prefix for its
+    // canonical/OG URL, so reuse those to pin the real output path too.
+    eleventyConfig.addGlobalData("eleventyComputed", {
+        permalink: (data) => `${data.site[data.langKey].dir}${data.path}`,
+    });
+
+    return {
+        dir: {
+            input: "src",
+            output: "_site_eleventy",
+            includes: "_includes",
+            data: "_data",
+        },
+        htmlTemplateEngine: "njk",
+        markdownTemplateEngine: "njk",
+    };
+};
