@@ -1,0 +1,181 @@
+---
+layout: layouts/base.njk
+langKey: es
+active: blog
+root: "../"
+path: blog/azure-cost-optimization.html
+title: "Cómo Reducir Costos en Azure: Guía Completa - Luís Otoni"
+description: "Estrategias prácticas para optimizar costos en Azure sin comprometer performance. Reserved Instances, sizing, automatización y más."
+keywords: "Azure Cost, FinOps, Cloud Optimization, Reserved Instances, Azure Advisor, Cost Management"
+jsonld: |
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Cómo Reducir Costos en Azure: Guía Completa",
+      "description": "Estrategias prácticas para optimizar costos en Azure sin comprometer performance. Reserved Instances, sizing, automatización y más.",
+      "image": "https://luisotoni.github.io/images/og-image.jpg",
+      "author": {
+          "@type": "Person",
+          "name": "Luís Otoni",
+          "url": "https://luisotoni.github.io/about.html"
+      },
+      "publisher": {
+          "@type": "Person",
+          "name": "Luís Otoni"
+      },
+      "datePublished": "2025-11-10",
+      "dateModified": "2025-11-10",
+      "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://luisotoni.github.io/es/blog/azure-cost-optimization.html"
+      },
+      "inLanguage": "es"
+  }
+  </script>
+---
+<!-- Article Header -->
+<section class="article-header">
+    <div class="container-narrow">
+        <div class="cases-tags mb-3" style="justify-content: center;">
+            <span class="tag primary">Azure</span>
+            <span class="tag">FinOps</span>
+            <span class="tag">Optimización</span>
+        </div>
+        <h1 class="article-title">Cómo Reducir Costos en Azure: Guía Completa</h1>
+        <div class="article-meta">
+            <span>👤 Luís Otoni</span>
+            <span>📅 10 de Noviembre de 2025</span>
+            <span>⏱️ 12 min de lectura</span>
+            <span>📁 Azure</span>
+        </div>
+    </div>
+</section>
+
+<!-- Article Content -->
+<article class="article-content">
+    <p>
+        Uno de los mayores desafíos de las organizaciones que adoptan cloud es controlar costos.
+        La facilidad de provisionar recursos puede rápidamente llevar a gastos descontrolados si no
+        hay gobernanza adecuada. En esta guía, comparto estrategias prácticas que ya apliqué
+        para reducir costos Azure en hasta 40% sin impactar performance.
+    </p>
+
+    <h2>1. Entienda Su Gasto Actual</h2>
+    <p>
+        Antes de optimizar, necesita entender dónde está gastando. Azure ofrece excelentes
+        herramientas nativas para esto.
+    </p>
+
+    <h3>Azure Cost Management + Billing</h3>
+    <ul>
+        <li><strong>Cost Analysis:</strong> Visualice costos por servicio, resource group, tag o período</li>
+        <li><strong>Budgets:</strong> Configure alertas cuando gastos alcancen thresholds definidos</li>
+        <li><strong>Cost Alerts:</strong> Notificaciones automáticas sobre anomalías de costo</li>
+        <li><strong>Exports:</strong> Exporte datos para análisis customizados en Power BI</li>
+    </ul>
+
+    <h3>Tags Son Esenciales</h3>
+    <p>
+        Implemente una estrategia de tagging consistente. Recomiendo como mínimo:
+    </p>
+    <ul>
+        <li><code>Environment</code>: prod, dev, test, staging</li>
+        <li><code>CostCenter</code>: centro de costo responsable</li>
+        <li><code>Owner</code>: responsable del recurso</li>
+        <li><code>Project</code>: proyecto o aplicación</li>
+        <li><code>AutoShutdown</code>: si el recurso puede ser apagado fuera del horario</li>
+    </ul>
+
+    <h2>2. Right-Sizing de VMs</h2>
+    <p>
+        Estudios muestran que 30-40% de las VMs en cloud están sobredimensionadas.
+        Identificar y corregir esto puede generar ahorros significativos.
+    </p>
+
+    <h3>Azure Advisor Recommendations</h3>
+    <p>
+        Azure Advisor analiza su ambiente y sugiere VMs que pueden ser redimensionadas.
+        Verifique regularmente la sección "Cost" del Advisor.
+    </p>
+
+    <h2>3. Reserved Instances y Savings Plans</h2>
+    <p>
+        Esta es frecuentemente la mayor oportunidad de ahorro - hasta 72% de descuento
+        comparado a pay-as-you-go.
+    </p>
+
+    <h3>Reserved Instances (RI)</h3>
+    <ul>
+        <li>Compromiso de 1 o 3 años para VMs específicas</li>
+        <li>Descuento de 40-72% dependiendo del término</li>
+        <li>Ideal para workloads predecibles y estables</li>
+    </ul>
+
+    <h2>4. Automatización de Costos</h2>
+    <p>
+        Automatice el gerenciamiento de recursos para evitar desperdicios.
+    </p>
+
+    <h3>Auto-Shutdown de VMs</h3>
+    <p>
+        Configure apagado automático para VMs de dev/test fuera del horario comercial.
+        Ahorro potencial: 65% (si apagado 16h por día + fines de semana).
+    </p>
+
+    <h2>5. Quick Wins Inmediatos</h2>
+    <p>
+        Acciones que puede tomar hoy:
+    </p>
+    <ul>
+        <li>✅ Habilitar Azure Advisor y revisar recomendaciones de costo</li>
+        <li>✅ Configurar budgets y alertas en Cost Management</li>
+        <li>✅ Identificar y eliminar recursos huérfanos</li>
+        <li>✅ Configurar auto-shutdown en VMs de dev/test</li>
+        <li>✅ Revisar VMs con baja utilización de CPU</li>
+        <li>✅ Verificar oportunidades de Reserved Instances</li>
+    </ul>
+
+    <h2>Conclusión</h2>
+    <p>
+        Optimización de costos en Azure es una combinación de visibilidad (saber dónde gasta),
+        optimización técnica (right-sizing, storage tiers) y compromisos financieros (RIs, Savings Plans).
+    </p>
+    <p>
+        Recuerde: el objetivo no es solo reducir costos, sino optimizar el valor obtenido de cada
+        dólar invertido en cloud.
+    </p>
+</article>
+
+<!-- Article CTA -->
+<section>
+    <div class="container-narrow">
+        <div class="article-cta animate-on-scroll">
+            <div class="article-cta-icon">💡</div>
+            <h3>¿Necesita Ayuda con Este Tema?</h3>
+            <p>Puedo ayudar a su empresa a implementar estas soluciones de forma profesional y eficiente.</p>
+            <a href="../contact.html" class="btn btn-primary">Hablar con un Experto</a>
+        </div>
+    </div>
+</section>
+
+<!-- Share Buttons -->
+<section>
+    <div class="container-narrow">
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
+            Comparta este artículo
+        </h3>
+        <div class="share-buttons">
+            <button class="share-btn" data-platform="twitter">🐦 Twitter</button>
+            <button class="share-btn" data-platform="linkedin">💼 LinkedIn</button>
+            <button class="share-btn" data-platform="facebook">👍 Facebook</button>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Blog -->
+<section>
+    <div class="container text-center">
+        <a href="../blog.html" class="btn btn-outline">← Volver al Blog</a>
+    </div>
+</section>

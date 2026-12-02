@@ -1,0 +1,140 @@
+---
+layout: layouts/base.njk
+langKey: es
+active: blog
+root: "../"
+path: blog/zero-trust-m365.html
+title: "Implementando Zero Trust con Microsoft 365 - Luís Otoni"
+description: "Guía completa para implementar el modelo Zero Trust usando herramientas Microsoft 365. Conditional Access, MFA, Identity Protection y más."
+keywords: "Zero Trust, Microsoft 365, Conditional Access, MFA, Identity Protection, Security"
+jsonld: |
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Implementando Zero Trust con Microsoft 365",
+      "description": "Guía completa para implementar el modelo Zero Trust usando herramientas Microsoft 365. Conditional Access, MFA, Identity Protection y más.",
+      "image": "https://luisotoni.github.io/images/og-image.jpg",
+      "author": {
+          "@type": "Person",
+          "name": "Luís Otoni",
+          "url": "https://luisotoni.github.io/about.html"
+      },
+      "publisher": {
+          "@type": "Person",
+          "name": "Luís Otoni"
+      },
+      "datePublished": "2025-11-05",
+      "dateModified": "2025-11-05",
+      "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://luisotoni.github.io/es/blog/zero-trust-m365.html"
+      },
+      "inLanguage": "es"
+  }
+  </script>
+---
+<section class="article-header">
+    <div class="container-narrow">
+        <div class="cases-tags mb-3" style="justify-content: center;">
+            <span class="tag primary">Microsoft 365</span>
+            <span class="tag">Zero Trust</span>
+            <span class="tag">Seguridad</span>
+        </div>
+        <h1 class="article-title">Implementando Zero Trust con Microsoft 365</h1>
+        <div class="article-meta">
+            <span>👤 Luís Otoni</span>
+            <span>📅 5 de Noviembre de 2025</span>
+            <span>⏱️ 15 min de lectura</span>
+            <span>📁 Seguridad</span>
+        </div>
+    </div>
+</section>
+
+<article class="article-content">
+    <p>
+        El modelo Zero Trust es un enfoque de seguridad que parte del principio "nunca confíe, siempre verifique".
+        En un mundo donde el perímetro de seguridad tradicional ya no existe - con trabajo remoto,
+        dispositivos personales y aplicaciones cloud - Zero Trust se ha vuelto esencial.
+    </p>
+
+    <h2>Los 3 Principios del Zero Trust</h2>
+    <ul>
+        <li><strong>Verificar explícitamente:</strong> Siempre autentique y autorice basado en todos los datos disponibles</li>
+        <li><strong>Usar acceso con privilegio mínimo:</strong> Limite el acceso del usuario con Just-In-Time y Just-Enough-Access</li>
+        <li><strong>Asumir violación:</strong> Minimice el blast radius y segmente el acceso</li>
+    </ul>
+
+    <h2>1. Identidad: La Fundación del Zero Trust</h2>
+    <p>
+        En el modelo Zero Trust, la identidad es el nuevo perímetro. Comience fortaleciendo la autenticación.
+    </p>
+
+    <h3>Multi-Factor Authentication (MFA)</h3>
+    <p>MFA es obligatorio. Microsoft Entra ID ofrece varias opciones:</p>
+    <ul>
+        <li><strong>Microsoft Authenticator:</strong> Push notifications, OTP, passwordless</li>
+        <li><strong>FIDO2 Security Keys:</strong> Llaves físicas para máxima seguridad</li>
+        <li><strong>Windows Hello:</strong> Biometría integrada a Windows</li>
+    </ul>
+
+    <h2>2. Conditional Access: El Cerebro del Zero Trust</h2>
+    <p>
+        Conditional Access es donde las decisiones de acceso ocurren en tiempo real, basado en múltiples señales.
+    </p>
+
+    <h3>Políticas Esenciales</h3>
+    <ul>
+        <li><strong>Require MFA for All Users</strong></li>
+        <li><strong>Block Legacy Authentication</strong></li>
+        <li><strong>Require Compliant Device for Sensitive Apps</strong></li>
+        <li><strong>Risk-Based Conditional Access</strong></li>
+    </ul>
+
+    <h2>Roadmap de Implementación</h2>
+
+    <h3>Fase 1: Quick Wins (Semanas 1-2)</h3>
+    <ul>
+        <li>✅ Habilitar Security Defaults (si no tiene CA configurado)</li>
+        <li>✅ Forzar MFA para todos los administradores</li>
+        <li>✅ Bloquear autenticación legada</li>
+        <li>✅ Crear break-glass accounts</li>
+    </ul>
+
+    <h2>Conclusión</h2>
+    <p>
+        Implementar Zero Trust es una jornada, no un proyecto único. Microsoft 365 ofrece todas
+        las herramientas necesarias - Conditional Access, Identity Protection, Intune, Information Protection
+        y Defender for Cloud Apps trabajan juntos para crear una arquitectura de seguridad robusta.
+    </p>
+</article>
+
+<!-- Article CTA -->
+<section>
+    <div class="container-narrow">
+        <div class="article-cta animate-on-scroll">
+            <div class="article-cta-icon">💡</div>
+            <h3>¿Necesita Ayuda con Este Tema?</h3>
+            <p>Puedo ayudar a su empresa a implementar estas soluciones de forma profesional y eficiente.</p>
+            <a href="../contact.html" class="btn btn-primary">Hablar con un Experto</a>
+        </div>
+    </div>
+</section>
+
+<!-- Share Buttons -->
+<section>
+    <div class="container-narrow">
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">Comparta este artículo</h3>
+        <div class="share-buttons">
+            <button class="share-btn" data-platform="twitter">🐦 Twitter</button>
+            <button class="share-btn" data-platform="linkedin">💼 LinkedIn</button>
+            <button class="share-btn" data-platform="facebook">👍 Facebook</button>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container text-center">
+        <a href="../blog.html" class="btn btn-outline">← Volver al Blog</a>
+    </div>
+</section>
