@@ -9,6 +9,7 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("Profile.pdf");
     eleventyConfig.addPassthroughCopy("googled3a1350f7cab44a3.html");
     eleventyConfig.addPassthroughCopy("404.html");
+    eleventyConfig.addPassthroughCopy("admin");
 
     // The homepage's canonical/OG/hreflang URL is the clean root ("" ->
     // https://.../ ), not https://.../index.html - every other page keeps

@@ -1,0 +1,413 @@
+backend:
+  name: github
+  repo: luisotoni/luisotoni.github.io
+  branch: main
+  # Troque pela URL do seu Cloudflare Worker depois de publicá-lo
+  # (veja cloudflare-worker/README.md).
+  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  auth_endpoint: auth
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: pt
+
+collections:
+  - name: "pages"
+    label: "Páginas Principais"
+    files:
+      # --- Início ---
+      - name: "home-pt"
+        label: "🇧🇷 Início"
+        file: "src/index.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Descrição para redes sociais (opcional)", name: ogDescription, widget: text, required: false }
+          - { label: "Dados estruturados (JSON-LD, avançado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "home-en"
+        label: "🇺🇸 Home"
+        file: "src/en/index.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Social sharing description (optional)", name: ogDescription, widget: text, required: false }
+          - { label: "Structured data (JSON-LD, advanced)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "home-es"
+        label: "🇪🇸 Inicio"
+        file: "src/es/index.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Descripción para redes sociales (opcional)", name: ogDescription, widget: text, required: false }
+          - { label: "Datos estructurados (JSON-LD, avanzado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+      # --- Sobre ---
+      - name: "about-pt"
+        label: "🇧🇷 Sobre"
+        file: "src/about.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Título para redes sociais (opcional)", name: ogTitle, widget: string, required: false }
+          - { label: "Descrição para redes sociais (opcional)", name: ogDescription, widget: text, required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "about-en"
+        label: "🇺🇸 About"
+        file: "src/en/about.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Social sharing title (optional)", name: ogTitle, widget: string, required: false }
+          - { label: "Social sharing description (optional)", name: ogDescription, widget: text, required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "about-es"
+        label: "🇪🇸 Acerca"
+        file: "src/es/about.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Título para redes sociales (opcional)", name: ogTitle, widget: string, required: false }
+          - { label: "Descripción para redes sociales (opcional)", name: ogDescription, widget: text, required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+      # --- Contato ---
+      - name: "contact-pt"
+        label: "🇧🇷 Contato"
+        file: "src/contact.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Perguntas Frequentes (JSON-LD, avançado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "contact-en"
+        label: "🇺🇸 Contact"
+        file: "src/en/contact.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "FAQ structured data (JSON-LD, advanced)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "contact-es"
+        label: "🇪🇸 Contacto"
+        file: "src/es/contact.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Preguntas frecuentes (JSON-LD, avanzado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+      # --- Serviços (visão geral) ---
+      - name: "services-overview-pt"
+        label: "🇧🇷 Serviços (visão geral)"
+        file: "src/services.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "services-overview-en"
+        label: "🇺🇸 Services (overview)"
+        file: "src/en/services.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "services-overview-es"
+        label: "🇪🇸 Servicios (visión general)"
+        file: "src/es/services.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+      # --- Cases (visão geral) ---
+      - name: "cases-overview-pt"
+        label: "🇧🇷 Cases (visão geral)"
+        file: "src/cases.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "cases-overview-en"
+        label: "🇺🇸 Cases (overview)"
+        file: "src/en/cases.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "cases-overview-es"
+        label: "🇪🇸 Cases (visión general)"
+        file: "src/es/cases.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+      # --- Blog (visão geral) ---
+      - name: "blog-overview-pt"
+        label: "🇧🇷 Blog (visão geral)"
+        file: "src/blog.njk"
+        fields:
+          - { label: "Layout (não editar)", name: layout, widget: hidden }
+          - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+          - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+          - { label: "Caminho (não editar)", name: path, widget: hidden }
+          - { label: "Título da aba do navegador", name: title, widget: string }
+          - { label: "Descrição (SEO)", name: description, widget: text }
+          - { label: "Palavras-chave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+      - name: "blog-overview-en"
+        label: "🇺🇸 Blog (overview)"
+        file: "src/en/blog.njk"
+        fields:
+          - { label: "Layout (do not edit)", name: layout, widget: hidden }
+          - { label: "Language (do not edit)", name: langKey, widget: hidden }
+          - { label: "Active section (do not edit)", name: active, widget: hidden }
+          - { label: "Path (do not edit)", name: path, widget: hidden }
+          - { label: "Browser tab title", name: title, widget: string }
+          - { label: "Description (SEO)", name: description, widget: text }
+          - { label: "Keywords (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+      - name: "blog-overview-es"
+        label: "🇪🇸 Blog (visión general)"
+        file: "src/es/blog.njk"
+        fields:
+          - { label: "Layout (no editar)", name: layout, widget: hidden }
+          - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+          - { label: "Sección activa (no editar)", name: active, widget: hidden }
+          - { label: "Ruta (no editar)", name: path, widget: hidden }
+          - { label: "Título de la pestaña", name: title, widget: string }
+          - { label: "Descripción (SEO)", name: description, widget: text }
+          - { label: "Palabras clave (SEO)", name: keywords, widget: string, required: false }
+          - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+  # --- Serviços (páginas de detalhe) ---
+  - name: "services_pt"
+    label: "Serviços 🇧🇷"
+    folder: "src/services"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (não editar)", name: layout, widget: hidden }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+      - { label: "Está em Serviços (não editar)", name: inServices, widget: hidden }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
+      - { label: "Caminho (não editar)", name: path, widget: hidden }
+      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Descrição (SEO)", name: description, widget: text }
+      - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+  - name: "services_en"
+    label: "Services 🇺🇸"
+    folder: "src/en/services"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (do not edit)", name: layout, widget: hidden }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden }
+      - { label: "In Services (do not edit)", name: inServices, widget: hidden }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden }
+      - { label: "Path (do not edit)", name: path, widget: hidden }
+      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Description (SEO)", name: description, widget: text }
+      - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+  - name: "services_es"
+    label: "Servicios 🇪🇸"
+    folder: "src/es/services"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (no editar)", name: layout, widget: hidden }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+      - { label: "Está en Servicios (no editar)", name: inServices, widget: hidden }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
+      - { label: "Ruta (no editar)", name: path, widget: hidden }
+      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Descripción (SEO)", name: description, widget: text }
+      - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+  # --- Cases (páginas de detalhe) ---
+  - name: "cases_pt"
+    label: "Cases 🇧🇷"
+    folder: "src/cases"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (não editar)", name: layout, widget: hidden }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
+      - { label: "Caminho (não editar)", name: path, widget: hidden }
+      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Descrição (SEO)", name: description, widget: text }
+      - { label: "Palavras-chave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Título para redes sociais (opcional)", name: ogTitle, widget: string, required: false }
+      - { label: "Descrição para redes sociais (opcional)", name: ogDescription, widget: text, required: false }
+      - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, default_language: "html" }
+  - name: "cases_en"
+    label: "Cases 🇺🇸"
+    folder: "src/en/cases"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (do not edit)", name: layout, widget: hidden }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden }
+      - { label: "Path (do not edit)", name: path, widget: hidden }
+      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Description (SEO)", name: description, widget: text }
+      - { label: "Keywords (SEO, optional)", name: keywords, widget: string, required: false }
+      - { label: "Social sharing title (optional)", name: ogTitle, widget: string, required: false }
+      - { label: "Social sharing description (optional)", name: ogDescription, widget: text, required: false }
+      - { label: "Page content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+  - name: "cases_es"
+    label: "Cases 🇪🇸"
+    folder: "src/es/cases"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (no editar)", name: layout, widget: hidden }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
+      - { label: "Ruta (no editar)", name: path, widget: hidden }
+      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Descripción (SEO)", name: description, widget: text }
+      - { label: "Palabras clave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Título para redes sociales (opcional)", name: ogTitle, widget: string, required: false }
+      - { label: "Descripción para redes sociales (opcional)", name: ogDescription, widget: text, required: false }
+      - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, default_language: "html" }
+
+  # --- Blog (posts) ---
+  - name: "blog_pt"
+    label: "Blog 🇧🇷"
+    folder: "src/blog"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (não editar)", name: layout, widget: hidden }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
+      - { label: "Seção ativa (não editar)", name: active, widget: hidden }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
+      - { label: "Caminho (não editar)", name: path, widget: hidden }
+      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Descrição (SEO)", name: description, widget: text }
+      - { label: "Palavras-chave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Dados estruturados do artigo (JSON-LD, avançado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+      - { label: "Conteúdo do artigo (HTML, avançado)", name: body, widget: code, default_language: "html" }
+  - name: "blog_en"
+    label: "Blog 🇺🇸"
+    folder: "src/en/blog"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (do not edit)", name: layout, widget: hidden }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden }
+      - { label: "Active section (do not edit)", name: active, widget: hidden }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden }
+      - { label: "Path (do not edit)", name: path, widget: hidden }
+      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Description (SEO)", name: description, widget: text }
+      - { label: "Keywords (SEO, optional)", name: keywords, widget: string, required: false }
+      - { label: "Article structured data (JSON-LD, advanced)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+      - { label: "Article content (HTML, advanced)", name: body, widget: code, default_language: "html" }
+  - name: "blog_es"
+    label: "Blog 🇪🇸"
+    folder: "src/es/blog"
+    extension: "njk"
+    format: "frontmatter"
+    create: false
+    fields:
+      - { label: "Layout (no editar)", name: layout, widget: hidden }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
+      - { label: "Sección activa (no editar)", name: active, widget: hidden }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
+      - { label: "Ruta (no editar)", name: path, widget: hidden }
+      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Descripción (SEO)", name: description, widget: text }
+      - { label: "Palabras clave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Datos estructurados del artículo (JSON-LD, avanzado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
+      - { label: "Contenido del artículo (HTML, avanzado)", name: body, widget: code, default_language: "html" }
