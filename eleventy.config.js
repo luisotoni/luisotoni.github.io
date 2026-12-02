@@ -16,6 +16,13 @@ module.exports = function (eleventyConfig) {
         return path === "index.html" ? "" : path;
     });
 
+    // For a page nested in a subdirectory (e.g. "services/azure-consulting.html"),
+    // the language-selector's same-language option must stay same-directory
+    // relative (just the filename), not the full language-relative path.
+    eleventyConfig.addFilter("basename", function (path) {
+        return path.includes("/") ? path.split("/").pop() : path;
+    });
+
     // The legacy site uses flat per-language file trees (about.html,
     // en/about.html, ...), not Eleventy's default pretty permalinks
     // (about/index.html). Every page's front matter already carries the
