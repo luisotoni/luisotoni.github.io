@@ -23,13 +23,26 @@ module.exports = function (eleventyConfig) {
         return path.includes("/") ? path.split("/").pop() : path;
     });
 
+    eleventyConfig.addFilter("startsWith", function (str, prefix) {
+        return typeof str === "string" && str.startsWith(prefix);
+    });
+
+    // A single build-time date, reused for every page's sitemap <lastmod>
+    // instead of hand-editing dates per entry.
+    eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().split("T")[0]);
+
     // The legacy site uses flat per-language file trees (about.html,
     // en/about.html, ...), not Eleventy's default pretty permalinks
     // (about/index.html). Every page's front matter already carries the
     // language-relative `path` and the per-language `dir` prefix for its
     // canonical/OG URL, so reuse those to pin the real output path too.
     eleventyConfig.addGlobalData("eleventyComputed", {
-        permalink: (data) => `${data.site[data.langKey].dir}${data.path}`,
+        // Pages outside the pt/en/es content tree (e.g. the sitemap) have no
+        // langKey/path and keep whatever permalink they set themselves.
+        permalink: (data) => {
+            if (!data.langKey || !data.path) return data.permalink;
+            return `${data.site[data.langKey].dir}${data.path}`;
+        },
     });
 
     return {
