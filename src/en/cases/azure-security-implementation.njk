@@ -1,0 +1,176 @@
+---
+layout: layouts/base.njk
+langKey: en
+root: "../"
+active: cases
+path: cases/azure-security-implementation.html
+title: "Azure Security Implementation - Luís Otoni"
+description: "Complete implementation of Azure Security Center, Sentinel, compliance policies and governance framework to ensure security and regulatory compliance."
+keywords: "Azure Security, Azure Sentinel, Compliance, Governance, Security Center, Microsoft Defender"
+---
+<!-- Project Hero -->
+<section class="project-hero cat-security">
+    <div class="container">
+        <div class="cases-tags mb-3" style="justify-content: center;">
+            <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">Azure Security</span>
+            <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">Compliance</span>
+            <span class="tag" style="background: rgba(255,255,255,0.2); color: white;">Governance</span>
+        </div>
+        <h1>Azure Security Implementation</h1>
+        <p>Complete implementation of Azure Security Center, Sentinel, compliance policies and governance framework for a financial sector company.</p>
+    </div>
+</section>
+
+<!-- Project Details -->
+<section>
+    <div class="container">
+        <div class="project-details">
+            <div class="detail-box">
+                <h3>🏢 Client</h3>
+                <p>Financial Sector Company</p>
+                <p>500+ employees</p>
+            </div>
+            <div class="detail-box">
+                <h3>📅 Duration</h3>
+                <p>4 months</p>
+                <p>2024</p>
+            </div>
+            <div class="detail-box">
+                <h3>🛠️ Technologies</h3>
+                <ul>
+                    <li>Microsoft Defender for Cloud</li>
+                    <li>Azure Sentinel (SIEM)</li>
+                    <li>Azure Policy</li>
+                    <li>Azure Blueprints</li>
+                </ul>
+            </div>
+            <div class="detail-box">
+                <h3>📊 Results</h3>
+                <ul>
+                    <li>Secure Score: 45% → 89%</li>
+                    <li>100% GDPR compliance</li>
+                    <li>Detection time: -70%</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Content -->
+<section>
+    <div class="container-narrow">
+        <div class="project-section">
+            <h2>The Challenge</h2>
+            <p>
+                The company faced multiple security challenges after a rapid migration to Azure.
+                The environment lacked centralized visibility over threats, consistent security policies,
+                and compliance with financial sector regulations (GDPR, PCI-DSS).
+            </p>
+            <p>
+                The main problems identified included: resources exposed to the internet without adequate protection,
+                absence of real-time security monitoring, excessive permissions on service accounts,
+                and lack of governance over resource creation.
+            </p>
+        </div>
+
+        <div class="project-section">
+            <h2>The Solution</h2>
+            <p>
+                I implemented a layered security strategy, starting with enabling Microsoft Defender
+                for Cloud (formerly Azure Security Center) with Standard tier on all resources.
+            </p>
+
+            <h3>Phase 1: Assessment and Quick Wins</h3>
+            <ul>
+                <li>Complete Secure Score analysis and recommendation prioritization</li>
+                <li>Critical vulnerability remediation (exposed ports, missing MFA)</li>
+                <li>Azure Policy implementation to enforce basic standards</li>
+                <li>Alert configuration for suspicious activities</li>
+            </ul>
+
+            <h3>Phase 2: Azure Sentinel (SIEM/SOAR)</h3>
+            <ul>
+                <li>Centralized Log Analytics workspace deployment</li>
+                <li>Data connector integration (Azure AD, O365, Azure Activity)</li>
+                <li>Custom analytics rules for the financial sector</li>
+                <li>Automated playbooks for incident response</li>
+            </ul>
+
+            <h3>Phase 3: Governance Framework</h3>
+            <ul>
+                <li>Management Groups structure for environment segregation</li>
+                <li>Azure Blueprints for standardized deployments</li>
+                <li>GDPR and PCI-DSS compliance policies</li>
+                <li>Refined RBAC with least privilege principle</li>
+            </ul>
+
+            <h3>Phase 4: Advanced Protection</h3>
+            <ul>
+                <li>Microsoft Defender for Servers on all VMs</li>
+                <li>Defender for SQL for databases</li>
+                <li>Defender for Storage for data protection</li>
+                <li>Just-in-Time VM Access for administration</li>
+            </ul>
+        </div>
+
+        <div class="project-section">
+            <h2>Results Achieved</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3 class="card-title">Secure Score</h3>
+                    <p class="card-text">Increase from 45% to 89% in 3 months, placing the company above the industry average.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Threat Detection</h3>
+                    <p class="card-text">70% reduction in mean time to detect (MTTD) with Sentinel automation.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3 class="card-title">Compliance</h3>
+                    <p class="card-text">100% GDPR compliance and 95% PCI-DSS in external audit.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3 class="card-title">Zero Breaches</h3>
+                    <p class="card-text">No significant security incidents in the following 12 months.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>Technologies Used</h2>
+            <div class="cases-tags">
+                <span class="tag primary">Microsoft Defender for Cloud</span>
+                <span class="tag primary">Azure Sentinel</span>
+                <span class="tag">Azure Policy</span>
+                <span class="tag">Azure Blueprints</span>
+                <span class="tag">Log Analytics</span>
+                <span class="tag">KQL</span>
+                <span class="tag">Logic Apps</span>
+                <span class="tag">Azure Monitor</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section id="cta">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Need to Strengthen Your Security?</h2>
+            <p class="section-subtitle">
+                Let's discuss how to implement a robust security strategy in your Azure environment.
+            </p>
+            <a href="../contact.html" class="btn btn-primary">Get in Touch</a>
+        </div>
+    </div>
+</section>
+
+<!-- Back to cases -->
+<section>
+    <div class="container text-center">
+        <a href="../cases.html" class="btn btn-outline">← Back to cases</a>
+    </div>
+</section>
