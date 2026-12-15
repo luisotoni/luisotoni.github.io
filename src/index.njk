@@ -3,300 +3,111 @@ layout: layouts/base.njk
 langKey: pt
 active: home
 path: index.html
-title: "Luís Otoni | Cloud Specialist | Microsoft 365 | Azure | Power Platform"
-description: "Luís Otoni - Cloud Specialist especializado em Microsoft Power Platform, Microsoft 365, Azure e Entra ID. Experiência em liderança de Centers of Excellence e transformação digital."
-ogDescription: "Especialista em Microsoft Azure, Microsoft 365, Power Platform e administração de sistemas corporativos."
-keywords: "Luís Otoni, Cloud Specialist, Microsoft Azure, Microsoft 365, Power Platform, M365, Power Automate, Entra ID, Cloud Computing, Digital Transformation"
+title: "Luís Otoni — Notas de campo de um administrador de tenant M365"
+description: "Luís Otoni administra o Microsoft 365 de uma empresa com quatro unidades de negócio: identidade, governança de dados, automação e governança de IA. Notas de campo, não um pitch."
+ogDescription: "Cuido da parte do Microsoft 365 que só aparece quando quebra. Notas de campo sobre governança, automação e IA."
+keywords: "Luís Otoni, administrador M365, Microsoft 365, Entra ID, Purview, Power Platform, Azure Automation, governança de IA, Copilot"
 jsonld: |
   <script type="application/ld+json">
   {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Luís Otoni",
-      "jobTitle": "Cloud Specialist",
-      "description": "Microsoft Specialist - Azure, Microsoft 365, Power Platform",
+      "jobTitle": "M365 Tenant Administrator",
+      "description": "Administrador de tenant Microsoft 365 — identidade, governança de dados, automação e governança de IA.",
       "url": "https://luisotoni.github.io",
       "sameAs": [
           "https://linkedin.com/in/luisotoni",
           "https://github.com/luisotoni"
       ],
       "knowsAbout": [
-          "Microsoft Azure",
-          "Microsoft 365",
-          "Power Platform",
-          "System Administration",
-          "Cloud Computing",
-          "IT Infrastructure"
+          "Microsoft Entra ID",
+          "Microsoft Purview",
+          "Power Platform Governance",
+          "Azure Automation",
+          "Copilot Governance"
       ]
   }
   </script>
 ---
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-wrapper">
-            <div class="hero-content animate-on-scroll">
-                <p class="hero-greeting">👋 Olá, meu nome é</p>
-                <h1>Luís Otoni</h1>
-                <h2>Seu parceiro de confiança para modernizar a TI da sua empresa</h2>
-                <div class="hero-stack">
-                    <span class="stack-chip stack-chip-azure">☁️ Azure</span>
-                    <span class="stack-chip stack-chip-m365">📊 Microsoft 365</span>
-                    <span class="stack-chip stack-chip-power">⚡ Power Platform</span>
-                </div>
-                <p class="hero-description">
-                    Trabalho lado a lado com empresas para simplificar a tecnologia, reduzir riscos e liberar tempo da equipe pra focar no que importa.
-                    +11 anos de experiência prática, do diagnóstico à entrega. Atendimento remoto worldwide.
-                </p>
-                <div class="hero-buttons">
-                    <a href="{{ site.pt.calendlyUrl }}" target="_blank" rel="noopener" class="btn btn-primary">📅 Agendar Chamada de Diagnóstico</a>
-                    <a href="cases.html" class="btn btn-outline">Ver Projetos</a>
-                </div>
-            </div>
+<div class="field-page">
+    <!-- §01 Abertura -->
+    <section class="field-section field-hero">
+        <h1 class="field-hero__statement">Cuido da parte do Microsoft 365 que só aparece quando quebra.</h1>
+        <div class="field-hero__meta">
+            <span>Administrador de tenant M365 · 4 unidades de negócio</span>
+            <span>[PREENCHER: cidade]</span>
+            <span>Disponível para consultoria pontual — não para "projetos de transformação"</span>
+        </div>
+        <a href="cases.html" class="field-hero__link">→ Notas de campo</a>
+    </section>
 
-            <!-- Hero Profile Image -->
-            <div class="hero-image animate-on-scroll">
-                <div class="hero-image-wrapper">
-                    <img src="images/profile.jpg" alt="Luís Otoni" class="profile-image theme-image" data-light="images/profile.jpg" data-dark="images/profile.jpg">
-                    <div class="hero-badges">
-                        <span class="hero-badge">☁️ Azure</span>
-                        <span class="hero-badge">📊 M365</span>
-                        <span class="hero-badge">⚡ Power Platform</span>
-                    </div>
-                </div>
+    <!-- §02 O que eu faço -->
+    <section class="field-section">
+        <span class="field-section__label">§02</span>
+        <h2 class="field-section__title">O que eu faço</h2>
+        <div class="index-list">
+            <div class="index-list__group">
+                <h3 class="index-list__group-title">Identidade &amp; Acesso</h3>
+                <ul class="index-list__terms">
+                    <li>Lifecycle de contas — provisionamento e desligamento</li>
+                    <li>Conditional Access e políticas de MFA</li>
+                    <li>Governança de Entra ID</li>
+                </ul>
+            </div>
+            <div class="index-list__group">
+                <h3 class="index-list__group-title">Governança de Dados</h3>
+                <ul class="index-list__terms">
+                    <li>Purview DLP e sensitivity labels</li>
+                    <li>Políticas de retenção</li>
+                    <li>DLP de Power Platform</li>
+                </ul>
+            </div>
+            <div class="index-list__group">
+                <h3 class="index-list__group-title">Automação</h3>
+                <ul class="index-list__terms">
+                    <li>Runbooks em Azure Automation</li>
+                    <li>Scripts PowerShell para o que ninguém quer fazer na mão</li>
+                    <li>Processos de desligamento e offboarding</li>
+                </ul>
+            </div>
+            <div class="index-list__group">
+                <h3 class="index-list__group-title">Governança de IA</h3>
+                <ul class="index-list__terms">
+                    <li>Rótulos e escopo de dados para Copilot</li>
+                    <li>Auditoria de acesso antes de habilitar</li>
+                    <li>Governança de ambientes Power Platform</li>
+                </ul>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Skills Highlight Section -->
-<section id="skills">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Habilidades</h2>
-        </div>
-
-        <div class="grid grid-4">
-            <div class="card animate-on-scroll">
-                <div class="card-icon">☁️</div>
-                <h3 class="card-title">Microsoft Azure</h3>
-                <p class="card-text">
-                    Implementação e gerenciamento de infraestrutura cloud, Azure AD, Azure DevOps, e serviços de PaaS/IaaS.
-                </p>
-            </div>
-
-            <div class="card animate-on-scroll">
-                <div class="card-icon">📊</div>
-                <h3 class="card-title">Microsoft 365</h3>
-                <p class="card-text">
-                    Administração completa de Microsoft 365, Exchange Online, SharePoint, Teams e políticas de segurança.
-                </p>
-            </div>
-
-            <div class="card animate-on-scroll">
-                <div class="card-icon">⚡</div>
-                <h3 class="card-title">Power Platform</h3>
-                <p class="card-text">
-                    Desenvolvimento de soluções com Power Apps, Power Automate, Power BI para automação e análise de dados.
-                </p>
-            </div>
-
-            <div class="card animate-on-scroll">
-                <div class="card-icon">🔒</div>
-                <h3 class="card-title">Segurança & Compliance</h3>
-                <p class="card-text">
-                    Implementação de políticas de segurança, compliance, Azure Security Center e proteção de dados.
-                </p>
-            </div>
-        </div>
-
-        <!-- Skills CTA -->
-        <div class="skills-cta animate-on-scroll">
-            <p>Quer ver como aplico essas habilidades em projetos reais?</p>
-            <a href="cases.html" class="btn btn-primary">🚀 Ver Cases Completo</a>
-        </div>
-    </div>
-</section>
-
-<!-- Stats Section -->
-<section class="stats-section">
-    <div class="container">
-        <div class="stats-grid stats-grid-3">
-            <div class="stat-item animate-on-scroll">
-                <div class="stat-number">11+</div>
-                <div class="stat-label">Anos de Experiência</div>
-            </div>
-            <div class="stat-item animate-on-scroll">
-                <div class="stat-number">40+</div>
-                <div class="stat-label">Projetos Entregues</div>
-            </div>
-            <div class="stat-item animate-on-scroll">
-                <div class="stat-number">🌍</div>
-                <div class="stat-label">Atendimento Worldwide</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Featured Projects Section -->
-<section id="featured-projects" class="section-alt-bg">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Cases</h2>
-            <p class="section-subtitle">Projetos e implementações</p>
-        </div>
-
-        <div class="grid grid-3">
-            <article class="cases-card animate-on-scroll">
-                <div class="cases-image cat-azure">☁️</div>
-                <div class="cases-content">
-                    <div class="cases-tags">
-                        <span class="tag primary">Azure</span>
-                        <span class="tag">Infraestrutura</span>
-                    </div>
-                    <h3 class="card-title">Arquitetura Azure Cloud Enterprise</h3>
-                    <p class="card-text">
-                        Implementação de infraestrutura cloud completa no Azure, incluindo Entra ID, VMs, Storage e networking.
-                    </p>
-                    <a href="cases/azure-migration.html" class="btn btn-outline">Ver Detalhes</a>
-                </div>
-            </article>
-
-            <article class="cases-card animate-on-scroll">
-                <div class="cases-image cat-m365">📊</div>
-                <div class="cases-content">
-                    <div class="cases-tags">
-                        <span class="tag primary">Microsoft 365</span>
-                        <span class="tag">Colaboração</span>
-                    </div>
-                    <h3 class="card-title">Implementação Microsoft 365 Enterprise</h3>
-                    <p class="card-text">
-                        Implantação completa de M365 com Exchange Online, Teams, SharePoint e políticas de segurança.
-                    </p>
-                    <a href="cases/m365-implementation.html" class="btn btn-outline">Ver Detalhes</a>
-                </div>
-            </article>
-
-            <article class="cases-card animate-on-scroll">
-                <div class="cases-image cat-power">⚡</div>
-                <div class="cases-content">
-                    <div class="cases-tags">
-                        <span class="tag primary">Power Platform</span>
-                        <span class="tag">Automação</span>
-                    </div>
-                    <h3 class="card-title">Automação com Power Platform</h3>
-                    <p class="card-text">
-                        Desenvolvimento de aplicativos low-code com Power Apps e automação de processos com Power Automate.
-                    </p>
-                    <a href="cases/power-platform-automation.html" class="btn btn-outline">Ver Detalhes</a>
-                </div>
+    <!-- §03 Notas de campo (prévia) -->
+    <section class="field-section">
+        <span class="field-section__label">§03</span>
+        <h2 class="field-section__title">Notas de campo</h2>
+        <div class="field-notes-list">
+            <article class="field-notes-list__item">
+                <span class="field-notes-list__number">Caso 01</span>
+                <h3 class="field-notes-list__title"><a href="cases.html">OneArk — arquivamento de OneDrive antes da exclusão</a></h3>
+                <p class="field-notes-list__result">Runbook em Azure Automation. [PREENCHER] usuários processados, [PREENCHER] TB arquivados.</p>
             </article>
         </div>
+        <p style="margin-top: 1.5rem;"><a href="cases.html" class="field-hero__link">→ Ver todos os relatórios</a></p>
+    </section>
 
-        <div class="text-center mt-4">
-            <a href="cases.html" class="btn btn-primary">Ver Todos os Projetos</a>
+    <!-- §04 Opiniões fortes -->
+    <section class="field-section">
+        <span class="field-section__label">§04</span>
+        <h2 class="field-section__title">Opiniões fortes</h2>
+        <div class="opinions">
+            <p class="opinions__item">Copilot sem classificação de dados é um vazamento com interface bonita.</p>
+            <p class="opinions__item">A maioria dos incidentes de M365 que eu vi começou com uma exceção "temporária" numa política de Conditional Access que nunca foi revista.</p>
+            <p class="opinions__item">Automação não é sobre economizar tempo. É sobre tirar julgamento humano de decisões repetitivas onde ele só atrapalha.</p>
+            <p class="opinions__item">Se a governança de dados da sua empresa depende de treinamento de usuário, ela não existe.</p>
+            <p class="opinions__item">"Zero Trust" virou papel de parede de slide. A maioria das empresas que usa o termo não revisou uma política de acesso condicional em meses.</p>
+            <p class="opinions__item">Desligamento de conta é o processo mais negligenciado de TI corporativa — e o mais caro quando dá errado.</p>
+            <p class="opinions__item">Se ninguém reclama do seu trabalho, ou você é excelente, ou ninguém está prestando atenção. Normalmente é a segunda.</p>
         </div>
-    </div>
-</section>
-
-<!-- Services Preview Section -->
-<section id="services-preview">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Serviços</h2>
-            <p class="section-subtitle">Como posso ajudar</p>
-        </div>
-
-        <div class="services-horizontal">
-            <a href="services/azure-consulting.html" class="service-horizontal-item animate-on-scroll">
-                <div class="service-horizontal-icon cat-azure">☁️</div>
-                <div class="service-horizontal-content">
-                    <h3>Consultoria Azure</h3>
-                    <p>Consultoria especializada em arquitetura e implementação de soluções Azure, incluindo migração, otimização de custos e segurança.</p>
-                </div>
-            </a>
-
-            <a href="services/m365-implementation.html" class="service-horizontal-item animate-on-scroll">
-                <div class="service-horizontal-icon cat-m365">📊</div>
-                <div class="service-horizontal-content">
-                    <h3>Administração M365</h3>
-                    <p>Gerenciamento completo de ambientes Microsoft 365, Exchange Online, SharePoint, Teams e políticas de segurança.</p>
-                </div>
-            </a>
-
-            <a href="services/power-platform.html" class="service-horizontal-item animate-on-scroll">
-                <div class="service-horizontal-icon cat-power">⚡</div>
-                <div class="service-horizontal-content">
-                    <h3>Automação de Processos</h3>
-                    <p>Desenvolvimento de soluções de automação com Power Apps, Power Automate e Power BI para otimizar operações.</p>
-                </div>
-            </a>
-        </div>
-
-        <div class="text-center mt-4">
-            <a href="services.html" class="btn btn-primary">Ver Todos os Serviços</a>
-        </div>
-    </div>
-</section>
-
-<!-- Latest Blog Posts Section -->
-<section id="latest-blog" class="section-alt-bg">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Blog</h2>
-            <p class="section-subtitle">Artigos e insights</p>
-        </div>
-
-        <div class="blog-compact-list">
-            <a href="blog/azure-security-best-practices.html" class="blog-compact-item animate-on-scroll">
-                <div class="blog-compact-left">
-                    <div class="blog-compact-icon cat-azure">☁️</div>
-                    <div class="blog-compact-info">
-                        <h3 class="blog-compact-title">Melhores Práticas para Segurança no Azure</h3>
-                        <span class="blog-compact-meta">25 Nov 2025 • Azure</span>
-                    </div>
-                </div>
-                <span class="blog-compact-link">Ler →</span>
-            </a>
-
-            <a href="blog/teams-productivity-tips.html" class="blog-compact-item animate-on-scroll">
-                <div class="blog-compact-left">
-                    <div class="blog-compact-icon cat-m365">📊</div>
-                    <div class="blog-compact-info">
-                        <h3 class="blog-compact-title">Otimizando o Microsoft Teams para Produtividade</h3>
-                        <span class="blog-compact-meta">20 Nov 2025 • Microsoft 365</span>
-                    </div>
-                </div>
-                <span class="blog-compact-link">Ler →</span>
-            </a>
-
-            <a href="blog/power-automate-automation.html" class="blog-compact-item animate-on-scroll">
-                <div class="blog-compact-left">
-                    <div class="blog-compact-icon cat-power">⚡</div>
-                    <div class="blog-compact-info">
-                        <h3 class="blog-compact-title">Automatizando Processos com Power Automate</h3>
-                        <span class="blog-compact-meta">15 Nov 2025 • Power Platform</span>
-                    </div>
-                </div>
-                <span class="blog-compact-link">Ler →</span>
-            </a>
-        </div>
-
-        <div class="text-center mt-4">
-            <a href="blog.html" class="btn btn-primary">Ver Todos os Artigos</a>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section id="cta">
-    <div class="container">
-        <div class="text-center">
-            <h2 class="section-title">Entre em Contato</h2>
-            <p class="section-subtitle">
-                Vamos conversar sobre como posso ajudar com suas necessidades de infraestrutura e Microsoft cloud.
-            </p>
-            <a href="contact.html" class="btn btn-primary">Entre em Contato</a>
-        </div>
-    </div>
-</section>
+    </section>
+</div>

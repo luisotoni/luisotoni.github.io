@@ -41,6 +41,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
     <!-- Preload Critical Resources -->
     <link rel="preload" href="{{ site[langKey].assetPrefix }}{{ root }}css/style.min.css" as="style">
     <link rel="preload" href="{{ site[langKey].assetPrefix }}{{ root }}js/main.min.js" as="script">
@@ -54,7 +59,7 @@
     <!-- Header -->
     <header>
         <nav class="container" role="navigation" aria-label="{{ site[langKey].mainNavLabel }}">
-            <a href="{{ root }}index.html" class="logo">⚡ Luís Otoni</a>
+            <a href="{{ root }}index.html" class="logo">Luís Otoni</a>
 
             <div class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
@@ -65,12 +70,12 @@
                         <a href="{{ root }}services.html" {% if active == 'services' or inServices %}class="active"{% endif %}>{{ site[langKey].nav.services }}</a>
                         <ul class="dropdown-menu">
                             {% if inServices %}{% set svc = "" %}{% else %}{% set svc %}{{ root }}services/{% endset %}{% endif %}
-                            <li><a href="{{ svc }}azure-consulting.html"><span class="dropdown-icon">☁️</span> {{ site[langKey].serviceLinks.azure }}</a></li>
-                            <li><a href="{{ svc }}m365-implementation.html"><span class="dropdown-icon">📊</span> {{ site[langKey].serviceLinks.m365 }}</a></li>
-                            <li><a href="{{ svc }}power-platform.html"><span class="dropdown-icon">⚡</span> {{ site[langKey].serviceLinks.power }}</a></li>
-                            <li><a href="{{ svc }}security-compliance.html"><span class="dropdown-icon">🔒</span> {{ site[langKey].serviceLinks.security }}</a></li>
-                            <li><a href="{{ svc }}cloud-architecture.html"><span class="dropdown-icon">🔄</span> {{ site[langKey].serviceLinks.cloud }}</a></li>
-                            <li><a href="{{ svc }}training.html"><span class="dropdown-icon">🎓</span> {{ site[langKey].serviceLinks.training }}</a></li>
+                            <li><a href="{{ svc }}azure-consulting.html">{{ site[langKey].serviceLinks.azure }}</a></li>
+                            <li><a href="{{ svc }}m365-implementation.html">{{ site[langKey].serviceLinks.m365 }}</a></li>
+                            <li><a href="{{ svc }}power-platform.html">{{ site[langKey].serviceLinks.power }}</a></li>
+                            <li><a href="{{ svc }}security-compliance.html">{{ site[langKey].serviceLinks.security }}</a></li>
+                            <li><a href="{{ svc }}cloud-architecture.html">{{ site[langKey].serviceLinks.cloud }}</a></li>
+                            <li><a href="{{ svc }}training.html">{{ site[langKey].serviceLinks.training }}</a></li>
                         </ul>
                     </li>
                     <li><a href="{{ root }}blog.html" {% if active == 'blog' %}class="active"{% endif %}>{{ site[langKey].nav.blog }}</a></li>
@@ -78,8 +83,8 @@
                 </ul>
 
                 <div class="nav-controls">
-                    <button id="theme-toggle" aria-label="{{ site[langKey].themeToggleLabel }}">
-                        <span id="theme-icon">🌙</span>
+                    <button id="theme-toggle" aria-label="{{ site[langKey].themeToggleLabel }}" data-dark-label="{{ site[langKey].themeDarkLabel }}" data-light-label="{{ site[langKey].themeLightLabel }}">
+                        <span id="theme-icon"></span>
                     </button>
 
                     <select id="language-selector" aria-label="{{ site[langKey].languageSelectorLabel }}" onchange="window.location.href=this.value">
@@ -123,21 +128,21 @@
                     <p>{{ site[langKey].footer.tagline }}</p>
                     <p style="font-size: 0.9rem; opacity: 0.8;">{{ site[langKey].footer.stack }}</p>
                     <div class="footer-social mt-3">
-                        <a href="{{ site.social.linkedin }}" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
-                        <a href="{{ site.social.github }}" class="social-icon" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
-                        <a href="mailto:{{ site.social.email }}" class="social-icon" aria-label="Email">✉️</a>
+                        <a href="{{ site.social.linkedin }}" class="social-icon" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="{{ site.social.github }}" class="social-icon" target="_blank" rel="noopener">GitHub</a>
+                        <a href="mailto:{{ site.social.email }}" class="social-icon">Email</a>
                     </div>
                 </div>
 
                 <div class="footer-section">
                     <h3>{{ site[langKey].footer.servicesHeading }}</h3>
                     <ul class="footer-links">
-                        <li><a href="{{ svc }}azure-consulting.html">☁️ {{ site[langKey].serviceLinks.azure }}</a></li>
-                        <li><a href="{{ svc }}m365-implementation.html">📊 {{ site[langKey].serviceLinks.m365 }}</a></li>
-                        <li><a href="{{ svc }}power-platform.html">⚡ {{ site[langKey].serviceLinks.power }}</a></li>
-                        <li><a href="{{ svc }}security-compliance.html">🔒 {{ site[langKey].serviceLinks.security }}</a></li>
-                        <li><a href="{{ svc }}cloud-architecture.html">🔄 {{ site[langKey].serviceLinks.cloud }}</a></li>
-                        <li><a href="{{ svc }}training.html">🎓 {{ site[langKey].serviceLinks.training }}</a></li>
+                        <li><a href="{{ svc }}azure-consulting.html">{{ site[langKey].serviceLinks.azure }}</a></li>
+                        <li><a href="{{ svc }}m365-implementation.html">{{ site[langKey].serviceLinks.m365 }}</a></li>
+                        <li><a href="{{ svc }}power-platform.html">{{ site[langKey].serviceLinks.power }}</a></li>
+                        <li><a href="{{ svc }}security-compliance.html">{{ site[langKey].serviceLinks.security }}</a></li>
+                        <li><a href="{{ svc }}cloud-architecture.html">{{ site[langKey].serviceLinks.cloud }}</a></li>
+                        <li><a href="{{ svc }}training.html">{{ site[langKey].serviceLinks.training }}</a></li>
                     </ul>
                 </div>
 
@@ -162,6 +167,7 @@
 
             <div class="footer-bottom">
                 <p>&copy; <span id="copyright-year">2026</span> Luís Otoni. {{ site[langKey].footer.rights }}.</p>
+                <p class="mono">{{ site[langKey].footer.changelogLabel }}: {{ buildDate }}</p>
             </div>
         </div>
     </footer>

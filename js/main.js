@@ -175,9 +175,10 @@ class ThemeManager {
     }
 
     updateThemeIcon() {
-        const icon = document.getElementById('theme-icon');
-        if (icon) {
-            icon.innerHTML = IconSystem.ICONS[this.theme === 'light' ? '🌙' : '☀'];
+        const btn = document.getElementById('theme-toggle');
+        const label = document.getElementById('theme-icon');
+        if (btn && label) {
+            label.textContent = this.theme === 'light' ? btn.dataset.darkLabel : btn.dataset.lightLabel;
         }
     }
 
