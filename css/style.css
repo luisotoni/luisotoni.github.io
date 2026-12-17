@@ -657,6 +657,7 @@ header.scrolled .logo {
 
 .hero-badge {
     position: absolute;
+    pointer-events: auto;
     background: var(--glass-bg);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -671,6 +672,12 @@ header.scrolled .logo {
     gap: 0.5rem;
     animation: float-badge 4s ease-in-out infinite;
     border: 1px solid var(--glass-border);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hero-badge:hover {
+    animation: none;
+    transform: scale(1.1);
 }
 
 .hero-badge:nth-child(1) {
@@ -683,6 +690,10 @@ header.scrolled .logo {
 
 .hero-badge:nth-child(1) .icon { color: var(--cat-azure); }
 
+.hero-badge:nth-child(1):hover {
+    box-shadow: var(--shadow-xl), var(--glow-blue), var(--glow-blue);
+}
+
 .hero-badge:nth-child(2) {
     bottom: 20%;
     right: -15%;
@@ -693,6 +704,10 @@ header.scrolled .logo {
 
 .hero-badge:nth-child(2) .icon { color: var(--cat-m365); }
 
+.hero-badge:nth-child(2):hover {
+    box-shadow: var(--shadow-xl), var(--glow-pink), var(--glow-pink);
+}
+
 .hero-badge:nth-child(3) {
     bottom: 5%;
     left: -10%;
@@ -702,6 +717,10 @@ header.scrolled .logo {
 }
 
 .hero-badge:nth-child(3) .icon { color: var(--cat-power); }
+
+.hero-badge:nth-child(3):hover {
+    box-shadow: var(--shadow-xl), var(--glow-violet), var(--glow-violet);
+}
 
 @keyframes float-badge {
     0%, 100% { transform: translateY(0); }
