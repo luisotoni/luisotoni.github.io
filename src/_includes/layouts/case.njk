@@ -1,0 +1,151 @@
+---
+layout: layouts/base.njk
+---
+{% set i18n = {
+    pt: {
+        challenge: "🎯 O Desafio",
+        solution: "💡 A Solução",
+        results: "📊 Resultados Alcançados",
+        additionalBenefits: "Benefícios Adicionais",
+        testimonial: "💬 Depoimento do Cliente",
+        technologies: "Tecnologias Utilizadas",
+        backToCases: "← Voltar ao Cases",
+        contactButton: "Entre em Contato"
+    },
+    en: {
+        challenge: "🎯 The Challenge",
+        solution: "💡 The Solution",
+        results: "📊 Results Achieved",
+        additionalBenefits: "Additional Benefits",
+        testimonial: "💬 Client Testimonial",
+        technologies: "Technologies Used",
+        backToCases: "← Back to Cases",
+        contactButton: "Get in Touch"
+    },
+    es: {
+        challenge: "🎯 El Desafío",
+        solution: "💡 La Solución",
+        results: "📊 Resultados Alcanzados",
+        additionalBenefits: "Beneficios Adicionales",
+        testimonial: "💬 Testimonio del Cliente",
+        technologies: "Tecnologías Utilizadas",
+        backToCases: "← Volver a Cases",
+        contactButton: "Contáctenos"
+    }
+} %}
+{% set t = i18n[langKey] %}
+
+<!-- Project Hero -->
+<section class="project-hero cat-{{ categorySlug }}">
+    <div class="container">
+        <h1>{{ icon }} {{ headline }}</h1>
+        <p>{{ tagline }}</p>
+    </div>
+</section>
+
+<!-- Project Overview -->
+<section>
+    <div class="container">
+        <div class="project-details">
+            {% for box in detailBoxes %}
+            <div class="detail-box">
+                <h3>{{ box.icon }} {{ box.label }}</h3>
+                <p>{{ box.value }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<section>
+    <div class="container-narrow">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-primary);">
+            {{ t.technologies }}
+        </h2>
+        <div class="cases-tags">
+            {% for tag in techTags %}<span class="tag{% if tag.primary %} primary{% endif %}">{{ tag.text }}</span>{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Problem -->
+<section class="project-section">
+    <div class="container-narrow">
+        <h2>{{ t.challenge }}</h2>
+        <p>{{ challengeIntro }}</p>
+        {% if challengeList.length %}
+        <ul class="service-features">
+            {% for item in challengeList %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if challengeOutro %}<p style="margin-top: 1.5rem;">{{ challengeOutro }}</p>{% endif %}
+    </div>
+</section>
+
+<!-- Solution -->
+<section class="project-section">
+    <div class="container-narrow">
+        <h2>{{ t.solution }}</h2>
+        <p>{{ solutionIntro }}</p>
+
+        {% for phase in phases %}
+        <div class="card mt-3">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">{{ phase.title }}</h3>
+            <ul class="service-features">
+                {% for item in phase.items %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Results -->
+<section class="project-section">
+    <div class="container-narrow">
+        <h2>{{ t.results }}</h2>
+        <div class="grid grid-2 mt-3">
+            {% for stat in resultsStats %}
+            <div class="card text-center">
+                <div class="card-icon">{{ stat.icon }}</div>
+                <h3 class="card-title">{{ stat.value }}</h3>
+                <p class="card-text">{{ stat.label }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if resultsBenefits.length %}
+        <div class="card mt-4">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">{{ t.additionalBenefits }}</h3>
+            <ul class="service-features">
+                {% for item in resultsBenefits %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if testimonialQuote %}
+<!-- Client Testimonial -->
+<section>
+    <div class="container-narrow">
+        <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: var(--text-inverse); border: none;">
+            <h3 style="color: var(--text-inverse); margin-bottom: 1rem;">{{ t.testimonial }}</h3>
+            <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">
+                "{{ testimonialQuote }}"
+            </p>
+            <p style="font-weight: bold;">
+                — {{ testimonialAuthor }}
+            </p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Back to cases -->
+<section>
+    <div class="container text-center">
+        <a href="{{ root }}cases.html" class="btn btn-outline">{{ t.backToCases }}</a>
+        <a href="{{ root }}contact.html" class="btn btn-primary">{{ t.contactButton }}</a>
+    </div>
+</section>

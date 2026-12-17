@@ -22,122 +22,20 @@ keywords: "Microsoft Services, Azure Consulting, Microsoft 365, Power Platform, 
 <section>
     <div class="container">
         <div class="grid grid-3" id="services-grid">
-            <a href="services/azure-consulting.html" class="service-card animate-on-scroll">
-                <div class="service-icon">☁️</div>
-                <h3 class="service-title">Microsoft Azure Consulting</h3>
-                <p class="service-description">
-                    I help your company migrate and optimize workloads in Azure with security and efficiency.
-                </p>
-                <ul class="service-features">
-                    <li>Migration assessment and planning</li>
-                    <li>Cloud solution architecture</li>
-                    <li>Azure AD and identity implementation</li>
-                    <li>Azure Virtual Machines and Networking</li>
-                    <li>Backup and Disaster Recovery</li>
-                    <li>Cost optimization</li>
-                    <li>Security and Compliance</li>
-                    <li>Azure DevOps and CI/CD</li>
-                </ul>
-            </a>
-
-            <a href="services/m365-implementation.html" class="service-card animate-on-scroll">
-                <div class="service-icon">📊</div>
-                <h3 class="service-title">Microsoft 365 Implementation</h3>
-                <p class="service-description">
-                    Complete M365 implementation for modern and secure collaboration.
-                </p>
-                <ul class="service-features">
-                    <li>Mailbox migration to Exchange Online</li>
-                    <li>Microsoft Teams implementation</li>
-                    <li>SharePoint Online and Intranet</li>
-                    <li>OneDrive for Business</li>
-                    <li>Security & Compliance Center</li>
-                    <li>Microsoft Intune (MDM/MAM)</li>
-                    <li>Defender for Office 365</li>
-                    <li>Training and adoption</li>
-                </ul>
-            </a>
-
-            <a href="services/power-platform.html" class="service-card animate-on-scroll">
+            {% for service in collections.servicesPosts %}{% if service.data.langKey == "en" %}
+            <a href="{{ service.data.path }}" class="service-card animate-on-scroll">
                 <div class="service-icon">
-                    <img src="../images/PowerPlatform_scalable.svg" alt="Power Platform" style="width: 64px; height: 64px;">
+                    {% if service.data.iconImage %}<img src="../{{ service.data.iconImage }}" alt="{{ service.data.headline }}" style="width: 64px; height: 64px;">{% else %}{{ service.data.icon }}{% endif %}
                 </div>
-                <h3 class="service-title">Power Platform Solutions</h3>
+                <h3 class="service-title">{{ service.data.headline }}</h3>
                 <p class="service-description">
-                    Low-code application development and business process automation.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 1rem; margin: 1rem 0;">
-                    <img src="../images/PowerApps_scalable.svg" alt="Power Apps" style="width: 40px; height: 40px;" title="Power Apps">
-                    <img src="../images/PowerAutomate_scalable.svg" alt="Power Automate" style="width: 40px; height: 40px;" title="Power Automate">
-                    <img src="../images/PowerBI_scalable.svg" alt="Power BI" style="width: 40px; height: 40px;" title="Power BI">
-                    <img src="../images/Dataverse_scalable.svg" alt="Dataverse" style="width: 40px; height: 40px;" title="Dataverse">
-                    <img src="../images/CopilotStudio_scalable.svg" alt="Copilot Studio" style="width: 40px; height: 40px;" title="Copilot Studio">
-                </div>
-                <ul class="service-features">
-                    <li>Power Apps (Canvas and Model-driven)</li>
-                    <li>Power Automate workflows</li>
-                    <li>Power BI dashboards and reports</li>
-                    <li>Dataverse design and implementation</li>
-                    <li>AI Builder for intelligent automation</li>
-                    <li>Custom Connectors</li>
-                    <li>Governance and CoE setup</li>
-                    <li>Citizen developer training</li>
-                </ul>
-            </a>
-
-            <a href="services/security-compliance.html" class="service-card animate-on-scroll">
-                <div class="service-icon">🔒</div>
-                <h3 class="service-title">Security and Compliance</h3>
-                <p class="service-description">
-                    Data protection and regulatory compliance in Microsoft environments.
+                    {{ service.data.cardExcerpt }}
                 </p>
                 <ul class="service-features">
-                    <li>Azure Security Center</li>
-                    <li>Microsoft Defender suite</li>
-                    <li>Conditional Access policies</li>
-                    <li>Multi-Factor Authentication</li>
-                    <li>Data Loss Prevention (DLP)</li>
-                    <li>Information Protection</li>
-                    <li>GDPR/LGPD compliance</li>
-                    <li>Security audits and hardening</li>
+                    {% for item in service.data.features %}<li>{{ item }}</li>{% endfor %}
                 </ul>
             </a>
-
-            <a href="services/cloud-architecture.html" class="service-card animate-on-scroll">
-                <div class="service-icon">🔄</div>
-                <h3 class="service-title">Cloud Architecture</h3>
-                <p class="service-description">
-                    Design and implementation of cloud-native infrastructure.
-                </p>
-                <ul class="service-features">
-                    <li>Requirements assessment</li>
-                    <li>Enterprise Azure architecture</li>
-                    <li>Infrastructure as Code (IaC)</li>
-                    <li>Cloud database services</li>
-                    <li>Application modernization</li>
-                    <li>Multi-cloud scenarios</li>
-                    <li>Testing and validation</li>
-                    <li>Support and maintenance</li>
-                </ul>
-            </a>
-
-            <a href="services/training.html" class="service-card animate-on-scroll">
-                <div class="service-icon">🎓</div>
-                <h3 class="service-title">Training and Mentoring</h3>
-                <p class="service-description">
-                    Team training in Microsoft technologies.
-                </p>
-                <ul class="service-features">
-                    <li>Azure workshops</li>
-                    <li>Microsoft 365 training</li>
-                    <li>Power Platform bootcamps</li>
-                    <li>Certification preparation</li>
-                    <li>Technical mentoring</li>
-                    <li>Best practices sessions</li>
-                    <li>Hands-on labs</li>
-                    <li>Technical documentation</li>
-                </ul>
-            </a>
+            {% endif %}{% endfor %}
         </div>
     </div>
 </section>
