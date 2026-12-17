@@ -171,8 +171,7 @@ a:hover {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     header,
     .dropdown-menu,
-    .hero-badge,
-    .stack-chip {
+    .hero-badge {
         background: var(--bg-card);
     }
 }
@@ -552,42 +551,6 @@ header.scrolled .logo {
 @keyframes gradient-shift {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
-}
-
-.hero-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-}
-
-.stack-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px) saturate(160%);
-    -webkit-backdrop-filter: blur(10px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    transition: all 0.3s ease;
-}
-
-.stack-chip .icon {
-    color: var(--chip-color, var(--primary));
-}
-
-.stack-chip-azure { --chip-color: var(--cat-azure); border-color: rgba(0, 120, 212, 0.35); }
-.stack-chip-m365 { --chip-color: var(--cat-m365); border-color: rgba(216, 59, 1, 0.35); }
-.stack-chip-power { --chip-color: var(--cat-power); border-color: rgba(116, 39, 116, 0.35); }
-
-.stack-chip:hover {
-    box-shadow: 0 0 20px -2px var(--chip-color, var(--neon-violet));
-    transform: translateY(-2px);
 }
 
 .hero-description {
