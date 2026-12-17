@@ -279,6 +279,23 @@ function initScrollAnimations() {
 }
 
 // ======================
+// HEADER SCROLL COMPACT MODE
+// ======================
+function initHeaderScroll() {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    const SCROLL_THRESHOLD = 20;
+
+    const updateHeaderState = () => {
+        header.classList.toggle('scrolled', window.scrollY > SCROLL_THRESHOLD);
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+}
+
+// ======================
 // ACTIVE NAV LINK
 // ======================
 function initActiveNavLink() {
@@ -397,6 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize other features
     initSmoothScroll();
     initScrollAnimations();
+    initHeaderScroll();
     initActiveNavLink();
     new BlogFilter();
     initShareButtons();
