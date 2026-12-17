@@ -362,51 +362,108 @@ collections:
   - name: "blog_pt"
     label: "Blog 🇧🇷"
     folder: "src/blog"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (não editar)", name: layout, widget: hidden }
-      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
-      - { label: "Seção ativa (não editar)", name: active, widget: hidden }
-      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
-      - { label: "Caminho (não editar)", name: path, widget: hidden }
-      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Layout (não editar)", name: layout, widget: hidden, default: "layouts/post.njk" }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden, default: "pt" }
+      - { label: "Seção ativa (não editar)", name: active, widget: hidden, default: "blog" }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Caminho (não editar)", name: path, widget: hidden, default: "blog/{{slug}}.html" }
+      - { label: "Título visível do artigo (H1)", name: headline, widget: string }
+      - { label: "Título da aba do navegador (SEO)", name: title, widget: string, hint: "Geralmente o título visível + \" - Luís Otoni\"" }
       - { label: "Descrição (SEO)", name: description, widget: text }
+      - { label: "Resumo curto (card da listagem)", name: excerpt, widget: text }
       - { label: "Palavras-chave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Data de publicação", name: date, widget: date, format: "YYYY-MM-DD" }
+      - { label: "Tempo de leitura (minutos)", name: readTime, widget: number, value_type: int }
+      - { label: "Categoria", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power-platform" },
+            { label: "Segurança", value: "security" },
+            { label: "Tutorial", value: "tutorial" }
+        ] }
+      - { label: "Tags", name: tags, widget: list, field: { label: "Tag", name: "tag", widget: string } }
+      - { label: "Ícone (emoji)", name: icon, widget: string, required: false, hint: "Emoji mostrado no card da listagem. Deixe em branco se for usar uma imagem abaixo." }
+      - { label: "Imagem do ícone (avançado)", name: iconImage, widget: string, required: false, hint: "Caminho a partir da raiz do site (ex: images/algo.svg). Usado no lugar do emoji acima, quando preenchido." }
+      - { label: "Versões em outros idiomas", name: translationLinks, widget: sibling_links, required: false }
+      - { label: "Ícone do CTA final (avançado, opcional)", name: ctaIcon, widget: string, required: false, hint: "Padrão: 💡" }
+      - { label: "Título do CTA final (avançado, opcional)", name: ctaHeading, widget: string, required: false }
+      - { label: "Texto do CTA final (avançado, opcional)", name: ctaText, widget: text, required: false }
+      - { label: "Texto do botão do CTA final (avançado, opcional)", name: ctaButton, widget: string, required: false }
       - { label: "Dados estruturados do artigo (JSON-LD, avançado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
-      - { label: "Conteúdo do artigo (HTML, avançado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Conteúdo do artigo (Markdown)", name: body, widget: markdown }
   - name: "blog_en"
     label: "Blog 🇺🇸"
     folder: "src/en/blog"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (do not edit)", name: layout, widget: hidden }
-      - { label: "Language (do not edit)", name: langKey, widget: hidden }
-      - { label: "Active section (do not edit)", name: active, widget: hidden }
-      - { label: "Relative root (do not edit)", name: root, widget: hidden }
-      - { label: "Path (do not edit)", name: path, widget: hidden }
-      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Layout (do not edit)", name: layout, widget: hidden, default: "layouts/post.njk" }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden, default: "en" }
+      - { label: "Active section (do not edit)", name: active, widget: hidden, default: "blog" }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden, default: "../" }
+      - { label: "Path (do not edit)", name: path, widget: hidden, default: "blog/{{slug}}.html" }
+      - { label: "Visible article title (H1)", name: headline, widget: string }
+      - { label: "Browser tab title (SEO)", name: title, widget: string, hint: "Usually the visible title + \" - Luís Otoni\"" }
       - { label: "Description (SEO)", name: description, widget: text }
+      - { label: "Short excerpt (listing card)", name: excerpt, widget: text }
       - { label: "Keywords (SEO, optional)", name: keywords, widget: string, required: false }
+      - { label: "Publish date", name: date, widget: date, format: "YYYY-MM-DD" }
+      - { label: "Reading time (minutes)", name: readTime, widget: number, value_type: int }
+      - { label: "Category", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power-platform" },
+            { label: "Security", value: "security" },
+            { label: "Tutorial", value: "tutorial" }
+        ] }
+      - { label: "Tags", name: tags, widget: list, field: { label: "Tag", name: "tag", widget: string } }
+      - { label: "Icon (emoji)", name: icon, widget: string, required: false, hint: "Shown on the listing card. Leave blank if using an image below." }
+      - { label: "Icon image (advanced)", name: iconImage, widget: string, required: false, hint: "Path from the site root (e.g. images/something.svg). Used instead of the emoji above, when filled in." }
+      - { label: "Other language versions", name: translationLinks, widget: sibling_links, required: false }
+      - { label: "Final CTA icon (advanced, optional)", name: ctaIcon, widget: string, required: false, hint: "Default: 💡" }
+      - { label: "Final CTA heading (advanced, optional)", name: ctaHeading, widget: string, required: false }
+      - { label: "Final CTA text (advanced, optional)", name: ctaText, widget: text, required: false }
+      - { label: "Final CTA button text (advanced, optional)", name: ctaButton, widget: string, required: false }
       - { label: "Article structured data (JSON-LD, advanced)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
-      - { label: "Article content (HTML, advanced)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Article content (Markdown)", name: body, widget: markdown }
   - name: "blog_es"
     label: "Blog 🇪🇸"
     folder: "src/es/blog"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (no editar)", name: layout, widget: hidden }
-      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
-      - { label: "Sección activa (no editar)", name: active, widget: hidden }
-      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
-      - { label: "Ruta (no editar)", name: path, widget: hidden }
-      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Layout (no editar)", name: layout, widget: hidden, default: "layouts/post.njk" }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden, default: "es" }
+      - { label: "Sección activa (no editar)", name: active, widget: hidden, default: "blog" }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Ruta (no editar)", name: path, widget: hidden, default: "blog/{{slug}}.html" }
+      - { label: "Título visible del artículo (H1)", name: headline, widget: string }
+      - { label: "Título de la pestaña (SEO)", name: title, widget: string, hint: "Normalmente el título visible + \" - Luís Otoni\"" }
       - { label: "Descripción (SEO)", name: description, widget: text }
+      - { label: "Resumen corto (tarjeta de la listado)", name: excerpt, widget: text }
       - { label: "Palabras clave (SEO, opcional)", name: keywords, widget: string, required: false }
+      - { label: "Fecha de publicación", name: date, widget: date, format: "YYYY-MM-DD" }
+      - { label: "Tiempo de lectura (minutos)", name: readTime, widget: number, value_type: int }
+      - { label: "Categoría", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power-platform" },
+            { label: "Seguridad", value: "security" },
+            { label: "Tutorial", value: "tutorial" }
+        ] }
+      - { label: "Tags", name: tags, widget: list, field: { label: "Tag", name: "tag", widget: string } }
+      - { label: "Ícono (emoji)", name: icon, widget: string, required: false, hint: "Mostrado en la tarjeta del listado. Déjelo en blanco si va a usar una imagen abajo." }
+      - { label: "Imagen del ícono (avanzado)", name: iconImage, widget: string, required: false, hint: "Ruta desde la raíz del sitio (ej: images/algo.svg). Se usa en lugar del emoji de arriba, cuando se completa." }
+      - { label: "Versiones en otros idiomas", name: translationLinks, widget: sibling_links, required: false }
+      - { label: "Ícono del CTA final (avanzado, opcional)", name: ctaIcon, widget: string, required: false, hint: "Por defecto: 💡" }
+      - { label: "Título del CTA final (avanzado, opcional)", name: ctaHeading, widget: string, required: false }
+      - { label: "Texto del CTA final (avanzado, opcional)", name: ctaText, widget: text, required: false }
+      - { label: "Texto del botón del CTA final (avanzado, opcional)", name: ctaButton, widget: string, required: false }
       - { label: "Datos estructurados del artículo (JSON-LD, avanzado)", name: jsonld, widget: code, output_code_only: true, default_language: "html", required: false }
-      - { label: "Contenido del artículo (HTML, avanzado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Contenido del artículo (Markdown)", name: body, widget: markdown }

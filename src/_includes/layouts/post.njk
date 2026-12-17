@@ -1,0 +1,89 @@
+---
+layout: layouts/base.njk
+---
+{% set i18n = {
+    pt: {
+        categories: { azure: "Azure", m365: "Microsoft 365", "power-platform": "Power Platform", security: "Segurança", tutorial: "Tutorial" },
+        readSuffix: "min de leitura",
+        defaultCtaHeading: "Precisa de Ajuda com Este Tema?",
+        defaultCtaText: "Posso ajudar sua empresa a implementar essas soluções de forma profissional e eficiente.",
+        defaultCtaButton: "Falar com Especialista",
+        shareHeading: "Compartilhe este artigo",
+        backToBlog: "Voltar ao Blog"
+    },
+    en: {
+        categories: { azure: "Azure", m365: "Microsoft 365", "power-platform": "Power Platform", security: "Security", tutorial: "Tutorial" },
+        readSuffix: "min read",
+        defaultCtaHeading: "Need Help with This Topic?",
+        defaultCtaText: "I can help your company implement these solutions professionally and efficiently.",
+        defaultCtaButton: "Talk to an Expert",
+        shareHeading: "Share this article",
+        backToBlog: "Back to Blog"
+    },
+    es: {
+        categories: { azure: "Azure", m365: "Microsoft 365", "power-platform": "Power Platform", security: "Seguridad", tutorial: "Tutorial" },
+        readSuffix: "min de lectura",
+        defaultCtaHeading: "¿Necesita Ayuda con Este Tema?",
+        defaultCtaText: "Puedo ayudar a su empresa a implementar estas soluciones de forma profesional y eficiente.",
+        defaultCtaButton: "Hablar con un Experto",
+        shareHeading: "Comparta este artículo",
+        backToBlog: "Volver al Blog"
+    }
+} %}
+{% set t = i18n[langKey] %}
+{% set categoryLabel = t.categories[categorySlug] %}
+
+<!-- Article Header -->
+<section class="article-header">
+    <div class="container-narrow">
+        <div class="cases-tags mb-3" style="justify-content: center;">
+            <span class="tag primary">{{ categoryLabel }}</span>
+            {% for tag in tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </div>
+        <h1 class="article-title">{{ headline }}</h1>
+        <div class="article-meta">
+            <span>👤 Luís Otoni</span>
+            <span>📅 {{ date | formatDate(langKey, "long") }}</span>
+            <span>⏱️ {{ readTime }} {{ t.readSuffix }}</span>
+            <span>📁 {{ categoryLabel }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Article Content -->
+<article class="article-content">
+{{ content | safe }}
+</article>
+
+<!-- Article CTA -->
+<section>
+    <div class="container-narrow">
+        <div class="article-cta animate-on-scroll">
+            <div class="article-cta-icon">{{ ctaIcon or "💡" }}</div>
+            <h3>{{ ctaHeading or t.defaultCtaHeading }}</h3>
+            <p>{{ ctaText or t.defaultCtaText }}</p>
+            <a href="{{ root }}contact.html" class="btn btn-primary">{{ ctaButton or t.defaultCtaButton }}</a>
+        </div>
+    </div>
+</section>
+
+<!-- Share Buttons -->
+<section>
+    <div class="container-narrow">
+        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
+            {{ t.shareHeading }}
+        </h3>
+        <div class="share-buttons">
+            <button class="share-btn" data-platform="twitter">🐦 Twitter</button>
+            <button class="share-btn" data-platform="linkedin">💼 LinkedIn</button>
+            <button class="share-btn" data-platform="facebook">👍 Facebook</button>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Blog -->
+<section>
+    <div class="container text-center">
+        <a href="{{ root }}blog.html" class="btn btn-outline">← {{ t.backToBlog }}</a>
+    </div>
+</section>
