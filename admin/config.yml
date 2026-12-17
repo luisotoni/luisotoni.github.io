@@ -329,6 +329,7 @@ collections:
       - { label: "Texto do CTA final", name: ctaText, widget: text }
       - { label: "Texto do botão secundário do CTA (opcional)", name: ctaButton2Label, widget: string, required: false, hint: "Padrão: 📁 Ver Mais Projetos" }
       - { label: "Link do botão secundário do CTA (opcional)", name: ctaButton2Href, widget: string, required: false, hint: "Padrão: cases.html" }
+      - { label: "Conteúdo extra (opcional, texto livre com imagens/tabelas)", name: body, widget: markdown, required: false, hint: "Aparece em uma seção própria antes do CTA final. Use para qualquer conteúdo que não se encaixe nos campos acima." }
       - { label: "Versões em outros idiomas", name: translationLinks, widget: sibling_links, required: false }
   - name: "services_en"
     label: "Services 🇺🇸"
@@ -400,6 +401,7 @@ collections:
       - { label: "Final CTA text", name: ctaText, widget: text }
       - { label: "Final CTA secondary button text (optional)", name: ctaButton2Label, widget: string, required: false, hint: "Default: 📁 See More Projects" }
       - { label: "Final CTA secondary button link (optional)", name: ctaButton2Href, widget: string, required: false, hint: "Default: cases.html" }
+      - { label: "Extra content (optional, free text with images/tables)", name: body, widget: markdown, required: false, hint: "Appears in its own section before the final CTA. Use it for anything that doesn't fit the fields above." }
       - { label: "Other language versions", name: translationLinks, widget: sibling_links, required: false }
   - name: "services_es"
     label: "Servicios 🇪🇸"
@@ -471,6 +473,7 @@ collections:
       - { label: "Texto del CTA final", name: ctaText, widget: text }
       - { label: "Texto del botón secundario del CTA (opcional)", name: ctaButton2Label, widget: string, required: false, hint: "Por defecto: 📁 Ver Más Proyectos" }
       - { label: "Link del botón secundario del CTA (opcional)", name: ctaButton2Href, widget: string, required: false, hint: "Por defecto: cases.html" }
+      - { label: "Contenido extra (opcional, texto libre con imágenes/tablas)", name: body, widget: markdown, required: false, hint: "Aparece en una sección propia antes del CTA final. Úselo para cualquier contenido que no encaje en los campos de arriba." }
       - { label: "Versiones en otros idiomas", name: translationLinks, widget: sibling_links, required: false }
 
   # --- Cases (páginas de detalhe) ---
@@ -533,6 +536,7 @@ collections:
       - { label: "Resultados - benefícios adicionais (opcional)", name: resultsBenefits, widget: list, required: false, field: { label: "Benefício", name: "benefit", widget: string } }
       - { label: "Depoimento do cliente - citação", name: testimonialQuote, widget: text }
       - { label: "Depoimento do cliente - autor", name: testimonialAuthor, widget: string }
+      - { label: "Conteúdo extra (opcional, texto livre com imagens/tabelas)", name: body, widget: markdown, required: false, hint: "Aparece em uma seção própria antes do rodapé. Use para qualquer conteúdo que não se encaixe nos campos acima." }
       - { label: "Versões em outros idiomas", name: translationLinks, widget: sibling_links, required: false }
   - name: "cases_en"
     label: "Cases 🇺🇸"
@@ -593,6 +597,7 @@ collections:
       - { label: "Results - additional benefits (optional)", name: resultsBenefits, widget: list, required: false, field: { label: "Benefit", name: "benefit", widget: string } }
       - { label: "Client testimonial - quote", name: testimonialQuote, widget: text }
       - { label: "Client testimonial - author", name: testimonialAuthor, widget: string }
+      - { label: "Extra content (optional, free text with images/tables)", name: body, widget: markdown, required: false, hint: "Appears in its own section before the footer. Use it for anything that doesn't fit the fields above." }
       - { label: "Other language versions", name: translationLinks, widget: sibling_links, required: false }
   - name: "cases_es"
     label: "Cases 🇪🇸"
@@ -653,6 +658,7 @@ collections:
       - { label: "Resultados - beneficios adicionales (opcional)", name: resultsBenefits, widget: list, required: false, field: { label: "Beneficio", name: "benefit", widget: string } }
       - { label: "Testimonio del cliente - cita", name: testimonialQuote, widget: text }
       - { label: "Testimonio del cliente - autor", name: testimonialAuthor, widget: string }
+      - { label: "Contenido extra (opcional, texto libre con imágenes/tablas)", name: body, widget: markdown, required: false, hint: "Aparece en una sección propia antes del pie de página. Úselo para cualquier contenido que no encaje en los campos de arriba." }
       - { label: "Versiones en otros idiomas", name: translationLinks, widget: sibling_links, required: false }
 
   # --- Blog (posts) ---
