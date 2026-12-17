@@ -655,8 +655,42 @@ header.scrolled .logo {
     pointer-events: none;
 }
 
-.hero-badge {
+/* Outer layer: absolute position + the continuous float animation.
+   Kept separate from the inner element so a hover scale never has to
+   fight the keyframe for control of `transform` on the same element. */
+.hero-badge-float {
     position: absolute;
+    animation: float-badge 4s ease-in-out infinite;
+}
+
+.hero-badge-float:nth-child(1) {
+    top: 10%;
+    right: -10%;
+    animation-delay: 0s;
+}
+
+.hero-badge-float:nth-child(2) {
+    bottom: 20%;
+    right: -15%;
+    animation-delay: 1s;
+}
+
+.hero-badge-float:nth-child(3) {
+    bottom: 5%;
+    left: -10%;
+    animation-delay: 2s;
+}
+
+@keyframes float-badge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Inner layer: everything visual, including the hover scale/glow */
+.hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     pointer-events: auto;
     background: var(--glass-bg);
     backdrop-filter: blur(14px) saturate(160%);
@@ -667,64 +701,45 @@ header.scrolled .logo {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    animation: float-badge 4s ease-in-out infinite;
     border: 1px solid var(--glass-border);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .hero-badge:hover {
-    animation: none;
     transform: scale(1.1);
 }
 
-.hero-badge:nth-child(1) {
-    top: 10%;
-    right: -10%;
-    animation-delay: 0s;
+.hero-badge-float:nth-child(1) .hero-badge {
     border-color: rgba(0, 120, 212, 0.35);
     box-shadow: var(--shadow-lg), var(--glow-blue);
 }
 
-.hero-badge:nth-child(1) .icon { color: var(--cat-azure); }
+.hero-badge-float:nth-child(1) .hero-badge .icon { color: var(--cat-azure); }
 
-.hero-badge:nth-child(1):hover {
+.hero-badge-float:nth-child(1) .hero-badge:hover {
     box-shadow: var(--shadow-xl), var(--glow-blue), var(--glow-blue);
 }
 
-.hero-badge:nth-child(2) {
-    bottom: 20%;
-    right: -15%;
-    animation-delay: 1s;
+.hero-badge-float:nth-child(2) .hero-badge {
     border-color: rgba(216, 59, 1, 0.35);
     box-shadow: var(--shadow-lg), var(--glow-pink);
 }
 
-.hero-badge:nth-child(2) .icon { color: var(--cat-m365); }
+.hero-badge-float:nth-child(2) .hero-badge .icon { color: var(--cat-m365); }
 
-.hero-badge:nth-child(2):hover {
+.hero-badge-float:nth-child(2) .hero-badge:hover {
     box-shadow: var(--shadow-xl), var(--glow-pink), var(--glow-pink);
 }
 
-.hero-badge:nth-child(3) {
-    bottom: 5%;
-    left: -10%;
-    animation-delay: 2s;
+.hero-badge-float:nth-child(3) .hero-badge {
     border-color: rgba(116, 39, 116, 0.35);
     box-shadow: var(--shadow-lg), var(--glow-violet);
 }
 
-.hero-badge:nth-child(3) .icon { color: var(--cat-power); }
+.hero-badge-float:nth-child(3) .hero-badge .icon { color: var(--cat-power); }
 
-.hero-badge:nth-child(3):hover {
+.hero-badge-float:nth-child(3) .hero-badge:hover {
     box-shadow: var(--shadow-xl), var(--glow-violet), var(--glow-violet);
-}
-
-@keyframes float-badge {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
 }
 
 /* ======================
