@@ -43,18 +43,19 @@
     --cat-cloud: #4f52b2;
     --cat-training: #ca5010;
 
-    /* Neon / glossy accents */
-    --neon-blue: #0078d4;
-    --neon-violet: #8b2fd4;
-    --neon-pink: #e0218a;
-    --neon-cyan: #00c8d4;
-    --gradient-brand: linear-gradient(120deg, var(--neon-blue) 0%, var(--neon-violet) 50%, var(--neon-pink) 100%);
-    --gradient-brand-alt: linear-gradient(120deg, var(--neon-cyan) 0%, var(--neon-blue) 55%, var(--neon-violet) 100%);
-    --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 65%);
-    --glow-violet: 0 10px 30px -8px rgba(139, 47, 212, 0.4);
-    --glow-pink: 0 10px 30px -8px rgba(224, 33, 138, 0.38);
-    --glow-cyan: 0 10px 28px -8px rgba(0, 200, 212, 0.35);
-    --glow-blue: 0 10px 28px -8px rgba(0, 120, 212, 0.4);
+    /* Glass accents - monochrome blue (icy blue -> vivid blue -> deep indigo),
+       like layered blue glass panels. No pink/violet hues anymore. */
+    --neon-cyan: #6fd0f2;
+    --neon-blue: #2e7bee;
+    --neon-pink: #1e55d6;
+    --neon-violet: #122e9e;
+    --gradient-brand: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-blue) 50%, var(--neon-violet) 100%);
+    --gradient-brand-alt: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 55%, var(--neon-blue) 100%);
+    --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 65%);
+    --glow-violet: 0 10px 30px -8px rgba(18, 46, 158, 0.4);
+    --glow-pink: 0 10px 30px -8px rgba(30, 85, 214, 0.38);
+    --glow-cyan: 0 10px 28px -8px rgba(111, 208, 242, 0.4);
+    --glow-blue: 0 10px 28px -8px rgba(46, 123, 238, 0.4);
 }
 
 :root[data-theme="dark"] {
@@ -98,18 +99,19 @@
     --cat-cloud: #9ca3ff;
     --cat-training: #ffb45c;
 
-    /* Neon / glossy accents - brighter + glow-friendly against the dark base */
-    --neon-blue: #2b9dff;
-    --neon-violet: #b24bff;
-    --neon-pink: #ff4fc3;
-    --neon-cyan: #35f0ff;
-    --gradient-brand: linear-gradient(120deg, var(--neon-blue) 0%, var(--neon-violet) 50%, var(--neon-pink) 100%);
-    --gradient-brand-alt: linear-gradient(120deg, var(--neon-cyan) 0%, var(--neon-blue) 55%, var(--neon-violet) 100%);
-    --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 65%);
-    --glow-violet: 0 0 40px rgba(178, 75, 255, 0.55), 0 0 90px rgba(178, 75, 255, 0.25);
-    --glow-pink: 0 0 40px rgba(255, 79, 195, 0.5), 0 0 90px rgba(255, 79, 195, 0.22);
-    --glow-cyan: 0 0 36px rgba(53, 240, 255, 0.5), 0 0 80px rgba(53, 240, 255, 0.2);
-    --glow-blue: 0 0 36px rgba(43, 157, 255, 0.55), 0 0 80px rgba(43, 157, 255, 0.22);
+    /* Glass accents - monochrome blue, brighter + glow-friendly against the
+       dark base. No pink/violet hues anymore. */
+    --neon-cyan: #7fe0ff;
+    --neon-blue: #4a9bff;
+    --neon-pink: #3b6fff;
+    --neon-violet: #2448e0;
+    --gradient-brand: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-blue) 50%, var(--neon-violet) 100%);
+    --gradient-brand-alt: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 55%, var(--neon-blue) 100%);
+    --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 65%);
+    --glow-violet: 0 0 40px rgba(36, 72, 224, 0.55), 0 0 90px rgba(36, 72, 224, 0.25);
+    --glow-pink: 0 0 40px rgba(59, 111, 255, 0.5), 0 0 90px rgba(59, 111, 255, 0.22);
+    --glow-cyan: 0 0 36px rgba(127, 224, 255, 0.5), 0 0 80px rgba(127, 224, 255, 0.2);
+    --glow-blue: 0 0 36px rgba(74, 155, 255, 0.55), 0 0 80px rgba(74, 155, 255, 0.22);
 }
 
 /* ======================
@@ -250,7 +252,7 @@ nav {
 .logo .icon {
     -webkit-text-fill-color: initial;
     color: var(--neon-violet);
-    filter: drop-shadow(0 0 6px rgba(139, 47, 212, 0.45));
+    filter: drop-shadow(0 0 6px rgba(46, 123, 238, 0.45));
 }
 
 .nav-menu {
@@ -491,7 +493,7 @@ nav {
     left: -10%;
     width: 450px;
     height: 450px;
-    background: radial-gradient(circle, rgba(255, 79, 195, 0.24) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(127, 224, 255, 0.24) 0%, transparent 70%);
     border-radius: 50%;
     animation: float 10s ease-in-out infinite reverse;
     filter: blur(10px);
@@ -504,7 +506,7 @@ nav {
     left: 38%;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(178, 75, 255, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(46, 123, 238, 0.2) 0%, transparent 70%);
     border-radius: 50%;
     z-index: -1;
     animation: float 13s ease-in-out infinite;
@@ -538,7 +540,7 @@ nav {
     margin-bottom: 1rem;
     display: inline-block;
     padding: 0.5rem 1rem;
-    background: rgba(139, 47, 212, 0.1);
+    background: rgba(46, 123, 238, 0.1);
     border-radius: 25px;
     border-left: 3px solid var(--neon-violet);
 }
@@ -1144,7 +1146,7 @@ section:nth-child(even) {
 .card:hover {
     box-shadow: var(--shadow-lg), var(--glow-violet);
     transform: translateY(-5px);
-    border-color: rgba(139, 47, 212, 0.3);
+    border-color: rgba(46, 123, 238, 0.3);
 }
 
 .card-icon {
