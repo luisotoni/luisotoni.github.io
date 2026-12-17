@@ -13,6 +13,7 @@ locale: pt
 collections:
   - name: "pages"
     label: "Páginas Principais"
+    format: "frontmatter"
     files:
       # --- Início ---
       - name: "home-pt"
