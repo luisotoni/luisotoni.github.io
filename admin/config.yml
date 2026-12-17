@@ -262,101 +262,398 @@ collections:
   - name: "services_pt"
     label: "Serviços 🇧🇷"
     folder: "src/services"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (não editar)", name: layout, widget: hidden }
-      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
-      - { label: "Está em Serviços (não editar)", name: inServices, widget: hidden }
-      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
-      - { label: "Caminho (não editar)", name: path, widget: hidden }
-      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Layout (não editar)", name: layout, widget: hidden, default: "layouts/service.njk" }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden, default: "pt" }
+      - { label: "Está em Serviços (não editar)", name: inServices, widget: hidden, default: true }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Caminho (não editar)", name: path, widget: hidden, default: "services/{{slug}}.html" }
+      - { label: "Ordem na listagem", name: order, widget: number, value_type: int, hint: "Define a posição do card na página de Serviços (1 = primeiro)." }
+      - { label: "Categoria", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Segurança", value: "security" },
+            { label: "Arquitetura Cloud", value: "cloud" },
+            { label: "Treinamento", value: "training" }
+        ] }
+      - { label: "Ícone (emoji)", name: icon, widget: string, required: false, hint: "Deixe em branco se for usar uma imagem abaixo." }
+      - { label: "Imagem do ícone (avançado)", name: iconImage, widget: string, required: false, hint: "Caminho a partir da raiz do site (ex: images/algo.svg)." }
+      - { label: "Logos extras acima da descrição (avançado, opcional)", name: logos, widget: list, required: false, field: { label: "Logo", name: "logo", widget: object, fields: [
+            { label: "Arquivo (em /images)", name: "file", widget: string },
+            { label: "Texto alternativo", name: "alt", widget: string },
+            { label: "Tamanho (px)", name: "size", widget: number, value_type: int, default: 56 }
+        ] } }
+      - { label: "Título visível (H1 e card)", name: headline, widget: string }
+      - { label: "Frase de efeito (abaixo do título)", name: tagline, widget: string }
+      - { label: "Resumo curto (card da listagem)", name: cardExcerpt, widget: text }
+      - { label: "Título da aba do navegador (SEO)", name: title, widget: string }
       - { label: "Descrição (SEO)", name: description, widget: text }
-      - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Texto de introdução (Sobre o Serviço)", name: intro, widget: text }
+      - { label: "O que inclui (lista, usada no card e na página)", name: features, widget: list, field: { label: "Item", name: "item", widget: string } }
+      - { label: "Subtítulo - Projetos Relacionados (opcional)", name: relatedCasesSubtitle, widget: string, required: false }
+      - { label: "Projetos relacionados (opcional)", name: relatedCases, widget: list, required: false, field: { label: "Projeto", name: "related_case", widget: object, fields: [
+            { label: "Cor de fundo (opcional, avançado)", name: "gradient", widget: string, required: false, hint: "Ex: gradient-rose, gradient-teal. Deixe em branco para a cor padrão." },
+            { label: "Ícone (emoji)", name: "icon", widget: string, required: false },
+            { label: "Imagem do ícone (avançado)", name: "iconImage", widget: string, required: false },
+            { label: "Tags", name: "tags", widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+                  { label: "Texto", name: "text", widget: string },
+                  { label: "Destacar (cor diferente)", name: "primary", widget: boolean, default: false }
+              ] } },
+            { label: "Título", name: "title", widget: string },
+            { label: "Resumo", name: "excerpt", widget: text },
+            { label: "Link (relativo à raiz do site)", name: "link", widget: string, hint: "Ex: cases/azure-migration.html" }
+        ] } }
+      - { label: "Título - Tópicos (opcional, só para páginas sem projetos relacionados)", name: topicsTitle, widget: string, required: false }
+      - { label: "Subtítulo - Tópicos (opcional)", name: topicsSubtitle, widget: string, required: false }
+      - { label: "Tópicos (opcional)", name: topics, widget: list, required: false, field: { label: "Tópico", name: "topic", widget: object, fields: [
+            { label: "Ícone (emoji)", name: "icon", widget: string },
+            { label: "Título", name: "title", widget: string },
+            { label: "Texto", name: "text", widget: text }
+        ] } }
+      - { label: "Subtítulo - Artigos Relacionados (opcional)", name: relatedPostsSubtitle, widget: string, required: false }
+      - { label: "Artigos relacionados (opcional)", name: relatedPosts, widget: list, required: false, field: { label: "Artigo", name: "related_post", widget: object, fields: [
+            { label: "Cor de fundo (opcional, avançado)", name: "gradient", widget: string, required: false },
+            { label: "Ícone (emoji)", name: "icon", widget: string, required: false },
+            { label: "Imagem do ícone (avançado)", name: "iconImage", widget: string, required: false },
+            { label: "Categoria", name: "category", widget: string },
+            { label: "Título", name: "title", widget: string },
+            { label: "Resumo", name: "excerpt", widget: text },
+            { label: "Link (relativo à raiz do site)", name: "link", widget: string, hint: "Ex: blog/algum-post.html" }
+        ] } }
+      - { label: "Ícone do CTA final", name: ctaIcon, widget: string }
+      - { label: "Título do CTA final", name: ctaHeading, widget: string }
+      - { label: "Texto do CTA final", name: ctaText, widget: text }
+      - { label: "Texto do botão secundário do CTA (opcional)", name: ctaButton2Label, widget: string, required: false, hint: "Padrão: 📁 Ver Mais Projetos" }
+      - { label: "Link do botão secundário do CTA (opcional)", name: ctaButton2Href, widget: string, required: false, hint: "Padrão: cases.html" }
+      - { label: "Versões em outros idiomas", name: translationLinks, widget: sibling_links, required: false }
   - name: "services_en"
     label: "Services 🇺🇸"
     folder: "src/en/services"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (do not edit)", name: layout, widget: hidden }
-      - { label: "Language (do not edit)", name: langKey, widget: hidden }
-      - { label: "In Services (do not edit)", name: inServices, widget: hidden }
-      - { label: "Relative root (do not edit)", name: root, widget: hidden }
-      - { label: "Path (do not edit)", name: path, widget: hidden }
-      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Layout (do not edit)", name: layout, widget: hidden, default: "layouts/service.njk" }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden, default: "en" }
+      - { label: "In Services (do not edit)", name: inServices, widget: hidden, default: true }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden, default: "../" }
+      - { label: "Path (do not edit)", name: path, widget: hidden, default: "services/{{slug}}.html" }
+      - { label: "Listing order", name: order, widget: number, value_type: int, hint: "Sets the card position on the Services page (1 = first)." }
+      - { label: "Category", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Security", value: "security" },
+            { label: "Cloud Architecture", value: "cloud" },
+            { label: "Training", value: "training" }
+        ] }
+      - { label: "Icon (emoji)", name: icon, widget: string, required: false, hint: "Leave blank if using an image below." }
+      - { label: "Icon image (advanced)", name: iconImage, widget: string, required: false, hint: "Path from the site root (e.g. images/something.svg)." }
+      - { label: "Extra logos above the description (advanced, optional)", name: logos, widget: list, required: false, field: { label: "Logo", name: "logo", widget: object, fields: [
+            { label: "File (in /images)", name: "file", widget: string },
+            { label: "Alt text", name: "alt", widget: string },
+            { label: "Size (px)", name: "size", widget: number, value_type: int, default: 56 }
+        ] } }
+      - { label: "Visible title (H1 and card)", name: headline, widget: string }
+      - { label: "Tagline (below the title)", name: tagline, widget: string }
+      - { label: "Short excerpt (listing card)", name: cardExcerpt, widget: text }
+      - { label: "Browser tab title (SEO)", name: title, widget: string }
       - { label: "Description (SEO)", name: description, widget: text }
-      - { label: "Page content (HTML, advanced)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Intro text (About the Service)", name: intro, widget: text }
+      - { label: "What's included (list, used on the card and the page)", name: features, widget: list, field: { label: "Item", name: "item", widget: string } }
+      - { label: "Subtitle - Related Projects (optional)", name: relatedCasesSubtitle, widget: string, required: false }
+      - { label: "Related projects (optional)", name: relatedCases, widget: list, required: false, field: { label: "Project", name: "related_case", widget: object, fields: [
+            { label: "Background color (optional, advanced)", name: "gradient", widget: string, required: false, hint: "E.g. gradient-rose, gradient-teal. Leave blank for the default color." },
+            { label: "Icon (emoji)", name: "icon", widget: string, required: false },
+            { label: "Icon image (advanced)", name: "iconImage", widget: string, required: false },
+            { label: "Tags", name: "tags", widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+                  { label: "Text", name: "text", widget: string },
+                  { label: "Highlight (different color)", name: "primary", widget: boolean, default: false }
+              ] } },
+            { label: "Title", name: "title", widget: string },
+            { label: "Excerpt", name: "excerpt", widget: text },
+            { label: "Link (relative to site root)", name: "link", widget: string, hint: "E.g. cases/azure-migration.html" }
+        ] } }
+      - { label: "Title - Topics (optional, only for pages with no related projects)", name: topicsTitle, widget: string, required: false }
+      - { label: "Subtitle - Topics (optional)", name: topicsSubtitle, widget: string, required: false }
+      - { label: "Topics (optional)", name: topics, widget: list, required: false, field: { label: "Topic", name: "topic", widget: object, fields: [
+            { label: "Icon (emoji)", name: "icon", widget: string },
+            { label: "Title", name: "title", widget: string },
+            { label: "Text", name: "text", widget: text }
+        ] } }
+      - { label: "Subtitle - Related Articles (optional)", name: relatedPostsSubtitle, widget: string, required: false }
+      - { label: "Related articles (optional)", name: relatedPosts, widget: list, required: false, field: { label: "Article", name: "related_post", widget: object, fields: [
+            { label: "Background color (optional, advanced)", name: "gradient", widget: string, required: false },
+            { label: "Icon (emoji)", name: "icon", widget: string, required: false },
+            { label: "Icon image (advanced)", name: "iconImage", widget: string, required: false },
+            { label: "Category", name: "category", widget: string },
+            { label: "Title", name: "title", widget: string },
+            { label: "Excerpt", name: "excerpt", widget: text },
+            { label: "Link (relative to site root)", name: "link", widget: string, hint: "E.g. blog/some-post.html" }
+        ] } }
+      - { label: "Final CTA icon", name: ctaIcon, widget: string }
+      - { label: "Final CTA heading", name: ctaHeading, widget: string }
+      - { label: "Final CTA text", name: ctaText, widget: text }
+      - { label: "Final CTA secondary button text (optional)", name: ctaButton2Label, widget: string, required: false, hint: "Default: 📁 See More Projects" }
+      - { label: "Final CTA secondary button link (optional)", name: ctaButton2Href, widget: string, required: false, hint: "Default: cases.html" }
+      - { label: "Other language versions", name: translationLinks, widget: sibling_links, required: false }
   - name: "services_es"
     label: "Servicios 🇪🇸"
     folder: "src/es/services"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (no editar)", name: layout, widget: hidden }
-      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
-      - { label: "Está en Servicios (no editar)", name: inServices, widget: hidden }
-      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
-      - { label: "Ruta (no editar)", name: path, widget: hidden }
-      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Layout (no editar)", name: layout, widget: hidden, default: "layouts/service.njk" }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden, default: "es" }
+      - { label: "Está en Servicios (no editar)", name: inServices, widget: hidden, default: true }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Ruta (no editar)", name: path, widget: hidden, default: "services/{{slug}}.html" }
+      - { label: "Orden en el listado", name: order, widget: number, value_type: int, hint: "Define la posición de la tarjeta en la página de Servicios (1 = primero)." }
+      - { label: "Categoría", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Seguridad", value: "security" },
+            { label: "Arquitectura Cloud", value: "cloud" },
+            { label: "Capacitación", value: "training" }
+        ] }
+      - { label: "Ícono (emoji)", name: icon, widget: string, required: false, hint: "Déjelo en blanco si va a usar una imagen abajo." }
+      - { label: "Imagen del ícono (avanzado)", name: iconImage, widget: string, required: false, hint: "Ruta desde la raíz del sitio (ej: images/algo.svg)." }
+      - { label: "Logos extra arriba de la descripción (avanzado, opcional)", name: logos, widget: list, required: false, field: { label: "Logo", name: "logo", widget: object, fields: [
+            { label: "Archivo (en /images)", name: "file", widget: string },
+            { label: "Texto alternativo", name: "alt", widget: string },
+            { label: "Tamaño (px)", name: "size", widget: number, value_type: int, default: 56 }
+        ] } }
+      - { label: "Título visible (H1 y tarjeta)", name: headline, widget: string }
+      - { label: "Frase (debajo del título)", name: tagline, widget: string }
+      - { label: "Resumen corto (tarjeta del listado)", name: cardExcerpt, widget: text }
+      - { label: "Título de la pestaña (SEO)", name: title, widget: string }
       - { label: "Descripción (SEO)", name: description, widget: text }
-      - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Texto de introducción (Sobre el Servicio)", name: intro, widget: text }
+      - { label: "Qué incluye (lista, usada en la tarjeta y en la página)", name: features, widget: list, field: { label: "Ítem", name: "item", widget: string } }
+      - { label: "Subtítulo - Proyectos Relacionados (opcional)", name: relatedCasesSubtitle, widget: string, required: false }
+      - { label: "Proyectos relacionados (opcional)", name: relatedCases, widget: list, required: false, field: { label: "Proyecto", name: "related_case", widget: object, fields: [
+            { label: "Color de fondo (opcional, avanzado)", name: "gradient", widget: string, required: false, hint: "Ej: gradient-rose, gradient-teal. Déjelo en blanco para el color por defecto." },
+            { label: "Ícono (emoji)", name: "icon", widget: string, required: false },
+            { label: "Imagen del ícono (avanzado)", name: "iconImage", widget: string, required: false },
+            { label: "Tags", name: "tags", widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+                  { label: "Texto", name: "text", widget: string },
+                  { label: "Destacar (color diferente)", name: "primary", widget: boolean, default: false }
+              ] } },
+            { label: "Título", name: "title", widget: string },
+            { label: "Resumen", name: "excerpt", widget: text },
+            { label: "Link (relativo a la raíz del sitio)", name: "link", widget: string, hint: "Ej: cases/azure-migration.html" }
+        ] } }
+      - { label: "Título - Temas (opcional, solo para páginas sin proyectos relacionados)", name: topicsTitle, widget: string, required: false }
+      - { label: "Subtítulo - Temas (opcional)", name: topicsSubtitle, widget: string, required: false }
+      - { label: "Temas (opcional)", name: topics, widget: list, required: false, field: { label: "Tema", name: "topic", widget: object, fields: [
+            { label: "Ícono (emoji)", name: "icon", widget: string },
+            { label: "Título", name: "title", widget: string },
+            { label: "Texto", name: "text", widget: text }
+        ] } }
+      - { label: "Subtítulo - Artículos Relacionados (opcional)", name: relatedPostsSubtitle, widget: string, required: false }
+      - { label: "Artículos relacionados (opcional)", name: relatedPosts, widget: list, required: false, field: { label: "Artículo", name: "related_post", widget: object, fields: [
+            { label: "Color de fondo (opcional, avanzado)", name: "gradient", widget: string, required: false },
+            { label: "Ícono (emoji)", name: "icon", widget: string, required: false },
+            { label: "Imagen del ícono (avanzado)", name: "iconImage", widget: string, required: false },
+            { label: "Categoría", name: "category", widget: string },
+            { label: "Título", name: "title", widget: string },
+            { label: "Resumen", name: "excerpt", widget: text },
+            { label: "Link (relativo a la raíz del sitio)", name: "link", widget: string, hint: "Ej: blog/algun-post.html" }
+        ] } }
+      - { label: "Ícono del CTA final", name: ctaIcon, widget: string }
+      - { label: "Título del CTA final", name: ctaHeading, widget: string }
+      - { label: "Texto del CTA final", name: ctaText, widget: text }
+      - { label: "Texto del botón secundario del CTA (opcional)", name: ctaButton2Label, widget: string, required: false, hint: "Por defecto: 📁 Ver Más Proyectos" }
+      - { label: "Link del botón secundario del CTA (opcional)", name: ctaButton2Href, widget: string, required: false, hint: "Por defecto: cases.html" }
+      - { label: "Versiones en otros idiomas", name: translationLinks, widget: sibling_links, required: false }
 
   # --- Cases (páginas de detalhe) ---
   - name: "cases_pt"
     label: "Cases 🇧🇷"
     folder: "src/cases"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (não editar)", name: layout, widget: hidden }
-      - { label: "Idioma (não editar)", name: langKey, widget: hidden }
-      - { label: "Raiz relativa (não editar)", name: root, widget: hidden }
-      - { label: "Caminho (não editar)", name: path, widget: hidden }
-      - { label: "Título da aba do navegador", name: title, widget: string }
+      - { label: "Layout (não editar)", name: layout, widget: hidden, default: "layouts/case.njk" }
+      - { label: "Idioma (não editar)", name: langKey, widget: hidden, default: "pt" }
+      - { label: "Raiz relativa (não editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Caminho (não editar)", name: path, widget: hidden, default: "cases/{{slug}}.html" }
+      - { label: "Ordem na listagem", name: order, widget: number, value_type: int, hint: "Define a posição do card na página de Cases (1 = primeiro)." }
+      - { label: "Categoria", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Segurança", value: "security" },
+            { label: "Arquitetura Cloud", value: "cloud" },
+            { label: "Treinamento", value: "training" }
+        ] }
+      - { label: "Ícone (emoji)", name: icon, widget: string, required: false, hint: "Deixe em branco se for usar uma imagem abaixo." }
+      - { label: "Imagem do ícone (avançado)", name: iconImage, widget: string, required: false, hint: "Caminho a partir da raiz do site (ex: images/algo.svg)." }
+      - { label: "Título visível (H1 e card)", name: headline, widget: string }
+      - { label: "Frase de efeito (abaixo do título)", name: tagline, widget: string }
+      - { label: "Resumo curto (card da listagem)", name: excerpt, widget: text }
+      - { label: "Título da aba do navegador (SEO)", name: title, widget: string }
       - { label: "Descrição (SEO)", name: description, widget: text }
       - { label: "Palavras-chave (SEO, opcional)", name: keywords, widget: string, required: false }
       - { label: "Título para redes sociais (opcional)", name: ogTitle, widget: string, required: false }
       - { label: "Descrição para redes sociais (opcional)", name: ogDescription, widget: text, required: false }
-      - { label: "Conteúdo da página (HTML, avançado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Tags do card (3 curtas, aparecem na listagem de Cases)", name: cardTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Texto", name: "text", widget: string },
+            { label: "Destacar (cor diferente)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Tags de tecnologia (lista completa, aparece na página do case)", name: techTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Texto", name: "text", widget: string },
+            { label: "Destacar (cor diferente)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Caixas de resumo (Cliente, Duração, etc. - exatamente 4)", name: detailBoxes, widget: list, field: { label: "Caixa", name: "box", widget: object, fields: [
+            { label: "Ícone (emoji)", name: "icon", widget: string },
+            { label: "Rótulo", name: "label", widget: string },
+            { label: "Valor", name: "value", widget: string }
+        ] } }
+      - { label: "Desafio - texto de introdução", name: challengeIntro, widget: text }
+      - { label: "Desafio - lista de pontos", name: challengeList, widget: list, field: { label: "Ponto", name: "point", widget: string } }
+      - { label: "Desafio - texto de fechamento (opcional)", name: challengeOutro, widget: text, required: false }
+      - { label: "Solução - texto de introdução", name: solutionIntro, widget: text }
+      - { label: "Solução - fases", name: phases, widget: list, field: { label: "Fase", name: "phase", widget: object, fields: [
+            { label: "Título da fase", name: "title", widget: string },
+            { label: "Itens", name: "items", widget: list, field: { label: "Item", name: "item", widget: string } }
+        ] } }
+      - { label: "Resultados - estatísticas", name: resultsStats, widget: list, field: { label: "Estatística", name: "stat", widget: object, fields: [
+            { label: "Ícone (emoji)", name: "icon", widget: string },
+            { label: "Valor (ex: 40%)", name: "value", widget: string },
+            { label: "Legenda", name: "label", widget: string }
+        ] } }
+      - { label: "Resultados - benefícios adicionais (opcional)", name: resultsBenefits, widget: list, required: false, field: { label: "Benefício", name: "benefit", widget: string } }
+      - { label: "Depoimento do cliente - citação", name: testimonialQuote, widget: text }
+      - { label: "Depoimento do cliente - autor", name: testimonialAuthor, widget: string }
+      - { label: "Versões em outros idiomas", name: translationLinks, widget: sibling_links, required: false }
   - name: "cases_en"
     label: "Cases 🇺🇸"
     folder: "src/en/cases"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (do not edit)", name: layout, widget: hidden }
-      - { label: "Language (do not edit)", name: langKey, widget: hidden }
-      - { label: "Relative root (do not edit)", name: root, widget: hidden }
-      - { label: "Path (do not edit)", name: path, widget: hidden }
-      - { label: "Browser tab title", name: title, widget: string }
+      - { label: "Layout (do not edit)", name: layout, widget: hidden, default: "layouts/case.njk" }
+      - { label: "Language (do not edit)", name: langKey, widget: hidden, default: "en" }
+      - { label: "Relative root (do not edit)", name: root, widget: hidden, default: "../" }
+      - { label: "Path (do not edit)", name: path, widget: hidden, default: "cases/{{slug}}.html" }
+      - { label: "Listing order", name: order, widget: number, value_type: int, hint: "Sets the card position on the Cases page (1 = first)." }
+      - { label: "Category", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Security", value: "security" },
+            { label: "Cloud Architecture", value: "cloud" },
+            { label: "Training", value: "training" }
+        ] }
+      - { label: "Icon (emoji)", name: icon, widget: string, required: false, hint: "Leave blank if using an image below." }
+      - { label: "Icon image (advanced)", name: iconImage, widget: string, required: false, hint: "Path from the site root (e.g. images/something.svg)." }
+      - { label: "Visible title (H1 and card)", name: headline, widget: string }
+      - { label: "Tagline (below the title)", name: tagline, widget: string }
+      - { label: "Short excerpt (listing card)", name: excerpt, widget: text }
+      - { label: "Browser tab title (SEO)", name: title, widget: string }
       - { label: "Description (SEO)", name: description, widget: text }
       - { label: "Keywords (SEO, optional)", name: keywords, widget: string, required: false }
       - { label: "Social sharing title (optional)", name: ogTitle, widget: string, required: false }
       - { label: "Social sharing description (optional)", name: ogDescription, widget: text, required: false }
-      - { label: "Page content (HTML, advanced)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Card tags (3 short ones, shown on the Cases listing)", name: cardTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Text", name: "text", widget: string },
+            { label: "Highlight (different color)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Technology tags (full list, shown on the case page)", name: techTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Text", name: "text", widget: string },
+            { label: "Highlight (different color)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Summary boxes (Client, Duration, etc. - exactly 4)", name: detailBoxes, widget: list, field: { label: "Box", name: "box", widget: object, fields: [
+            { label: "Icon (emoji)", name: "icon", widget: string },
+            { label: "Label", name: "label", widget: string },
+            { label: "Value", name: "value", widget: string }
+        ] } }
+      - { label: "Challenge - intro text", name: challengeIntro, widget: text }
+      - { label: "Challenge - bullet list", name: challengeList, widget: list, field: { label: "Point", name: "point", widget: string } }
+      - { label: "Challenge - closing text (optional)", name: challengeOutro, widget: text, required: false }
+      - { label: "Solution - intro text", name: solutionIntro, widget: text }
+      - { label: "Solution - phases", name: phases, widget: list, field: { label: "Phase", name: "phase", widget: object, fields: [
+            { label: "Phase title", name: "title", widget: string },
+            { label: "Items", name: "items", widget: list, field: { label: "Item", name: "item", widget: string } }
+        ] } }
+      - { label: "Results - stats", name: resultsStats, widget: list, field: { label: "Stat", name: "stat", widget: object, fields: [
+            { label: "Icon (emoji)", name: "icon", widget: string },
+            { label: "Value (e.g. 40%)", name: "value", widget: string },
+            { label: "Label", name: "label", widget: string }
+        ] } }
+      - { label: "Results - additional benefits (optional)", name: resultsBenefits, widget: list, required: false, field: { label: "Benefit", name: "benefit", widget: string } }
+      - { label: "Client testimonial - quote", name: testimonialQuote, widget: text }
+      - { label: "Client testimonial - author", name: testimonialAuthor, widget: string }
+      - { label: "Other language versions", name: translationLinks, widget: sibling_links, required: false }
   - name: "cases_es"
     label: "Cases 🇪🇸"
     folder: "src/es/cases"
-    extension: "njk"
+    extension: "md"
     format: "frontmatter"
-    create: false
+    create: true
     fields:
-      - { label: "Layout (no editar)", name: layout, widget: hidden }
-      - { label: "Idioma (no editar)", name: langKey, widget: hidden }
-      - { label: "Raíz relativa (no editar)", name: root, widget: hidden }
-      - { label: "Ruta (no editar)", name: path, widget: hidden }
-      - { label: "Título de la pestaña", name: title, widget: string }
+      - { label: "Layout (no editar)", name: layout, widget: hidden, default: "layouts/case.njk" }
+      - { label: "Idioma (no editar)", name: langKey, widget: hidden, default: "es" }
+      - { label: "Raíz relativa (no editar)", name: root, widget: hidden, default: "../" }
+      - { label: "Ruta (no editar)", name: path, widget: hidden, default: "cases/{{slug}}.html" }
+      - { label: "Orden en el listado", name: order, widget: number, value_type: int, hint: "Define la posición de la tarjeta en la página de Cases (1 = primero)." }
+      - { label: "Categoría", name: categorySlug, widget: select, options: [
+            { label: "Azure", value: "azure" },
+            { label: "Microsoft 365", value: "m365" },
+            { label: "Power Platform", value: "power" },
+            { label: "Seguridad", value: "security" },
+            { label: "Arquitectura Cloud", value: "cloud" },
+            { label: "Capacitación", value: "training" }
+        ] }
+      - { label: "Ícono (emoji)", name: icon, widget: string, required: false, hint: "Déjelo en blanco si va a usar una imagen abajo." }
+      - { label: "Imagen del ícono (avanzado)", name: iconImage, widget: string, required: false, hint: "Ruta desde la raíz del sitio (ej: images/algo.svg)." }
+      - { label: "Título visible (H1 y tarjeta)", name: headline, widget: string }
+      - { label: "Frase (debajo del título)", name: tagline, widget: string }
+      - { label: "Resumen corto (tarjeta del listado)", name: excerpt, widget: text }
+      - { label: "Título de la pestaña (SEO)", name: title, widget: string }
       - { label: "Descripción (SEO)", name: description, widget: text }
       - { label: "Palabras clave (SEO, opcional)", name: keywords, widget: string, required: false }
       - { label: "Título para redes sociales (opcional)", name: ogTitle, widget: string, required: false }
       - { label: "Descripción para redes sociales (opcional)", name: ogDescription, widget: text, required: false }
-      - { label: "Contenido de la página (HTML, avanzado)", name: body, widget: code, output_code_only: true, default_language: "html" }
+      - { label: "Tags de la tarjeta (3 cortas, en el listado de Cases)", name: cardTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Texto", name: "text", widget: string },
+            { label: "Destacar (color diferente)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Tags de tecnología (lista completa, en la página del case)", name: techTags, widget: list, field: { label: "Tag", name: "tagGroup", widget: object, fields: [
+            { label: "Texto", name: "text", widget: string },
+            { label: "Destacar (color diferente)", name: "primary", widget: boolean, default: false }
+        ] } }
+      - { label: "Cajas de resumen (Cliente, Duración, etc. - exactamente 4)", name: detailBoxes, widget: list, field: { label: "Caja", name: "box", widget: object, fields: [
+            { label: "Ícono (emoji)", name: "icon", widget: string },
+            { label: "Etiqueta", name: "label", widget: string },
+            { label: "Valor", name: "value", widget: string }
+        ] } }
+      - { label: "Desafío - texto de introducción", name: challengeIntro, widget: text }
+      - { label: "Desafío - lista de puntos", name: challengeList, widget: list, field: { label: "Punto", name: "point", widget: string } }
+      - { label: "Desafío - texto de cierre (opcional)", name: challengeOutro, widget: text, required: false }
+      - { label: "Solución - texto de introducción", name: solutionIntro, widget: text }
+      - { label: "Solución - fases", name: phases, widget: list, field: { label: "Fase", name: "phase", widget: object, fields: [
+            { label: "Título de la fase", name: "title", widget: string },
+            { label: "Ítems", name: "items", widget: list, field: { label: "Ítem", name: "item", widget: string } }
+        ] } }
+      - { label: "Resultados - estadísticas", name: resultsStats, widget: list, field: { label: "Estadística", name: "stat", widget: object, fields: [
+            { label: "Ícono (emoji)", name: "icon", widget: string },
+            { label: "Valor (ej: 40%)", name: "value", widget: string },
+            { label: "Etiqueta", name: "label", widget: string }
+        ] } }
+      - { label: "Resultados - beneficios adicionales (opcional)", name: resultsBenefits, widget: list, required: false, field: { label: "Beneficio", name: "benefit", widget: string } }
+      - { label: "Testimonio del cliente - cita", name: testimonialQuote, widget: text }
+      - { label: "Testimonio del cliente - autor", name: testimonialAuthor, widget: string }
+      - { label: "Versiones en otros idiomas", name: translationLinks, widget: sibling_links, required: false }
 
   # --- Blog (posts) ---
   - name: "blog_pt"

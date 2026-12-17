@@ -74,6 +74,17 @@ module.exports = function (eleventyConfig) {
         api.getFilteredByGlob("src/**/blog/*.md").sort((a, b) => b.date - a.date)
     );
 
+    // Case studies have no natural date to sort by (they're not published
+    // chronologically like posts) - `order` just reproduces the existing
+    // curated sequence on the overview page.
+    eleventyConfig.addCollection("casesPosts", (api) =>
+        api.getFilteredByGlob("src/**/cases/*.md").sort((a, b) => a.data.order - b.data.order)
+    );
+
+    eleventyConfig.addCollection("servicesPosts", (api) =>
+        api.getFilteredByGlob("src/**/services/*.md").sort((a, b) => a.data.order - b.data.order)
+    );
+
     // A single build-time date, reused for every page's sitemap <lastmod>
     // instead of hand-editing dates per entry.
     eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().split("T")[0]);

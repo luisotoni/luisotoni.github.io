@@ -1,0 +1,169 @@
+---
+layout: layouts/base.njk
+---
+{% set i18n = {
+    pt: {
+        about: "Sobre o Serviço",
+        includes: "O que inclui:",
+        relatedCasesTitle: "📁 Projetos Relacionados",
+        relatedPostsTitle: "📝 Artigos Relacionados",
+        viewDetails: "Ver Detalhes",
+        readMore: "Ler Mais",
+        ctaButton1: "📞 Solicitar Orçamento",
+        defaultCtaButton2: "📁 Ver Mais Projetos",
+        defaultCtaButton2Href: "cases.html"
+    },
+    en: {
+        about: "About the Service",
+        includes: "What's included:",
+        relatedCasesTitle: "📁 Related Projects",
+        relatedPostsTitle: "📝 Related Articles",
+        viewDetails: "View Details",
+        readMore: "Read More",
+        ctaButton1: "📞 Request a Quote",
+        defaultCtaButton2: "📁 See More Projects",
+        defaultCtaButton2Href: "cases.html"
+    },
+    es: {
+        about: "Sobre el Servicio",
+        includes: "Qué incluye:",
+        relatedCasesTitle: "📁 Proyectos Relacionados",
+        relatedPostsTitle: "📝 Artículos Relacionados",
+        viewDetails: "Ver Detalles",
+        readMore: "Leer Más",
+        ctaButton1: "📞 Solicitar Presupuesto",
+        defaultCtaButton2: "📁 Ver Más Proyectos",
+        defaultCtaButton2Href: "cases.html"
+    }
+} %}
+{% set t = i18n[langKey] %}
+
+<!-- Service Hero -->
+<section class="project-hero cat-{{ categorySlug }}">
+    <div class="container">
+        <h1>{{ icon }} {{ headline }}</h1>
+        <p>{{ tagline }}</p>
+    </div>
+</section>
+
+<!-- Service Description -->
+<section>
+    <div class="container-narrow">
+        {% if logos %}
+        <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            {% for logo in logos %}<img src="{{ site[langKey].assetPrefix }}{{ root }}images/{{ logo.file }}" alt="{{ logo.alt }}" style="width: {{ logo.size }}px; height: {{ logo.size }}px;">{% endfor %}
+        </div>
+        {% endif %}
+
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-primary);">
+            {{ t.about }}
+        </h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
+            {{ intro }}
+        </p>
+
+        <h3 style="font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--text-primary);">
+            {{ t.includes }}
+        </h3>
+        <ul class="service-features" style="margin-bottom: 2rem;">
+            {% for item in features %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </div>
+</section>
+
+{% if relatedCases %}
+<!-- Related cases -->
+<section style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">{{ t.relatedCasesTitle }}</h2>
+            <p class="section-subtitle">{{ relatedCasesSubtitle }}</p>
+        </div>
+
+        <div class="grid grid-3">
+            {% for item in relatedCases %}
+            <article class="cases-card animate-on-scroll">
+                <div class="cases-image {{ item.gradient }}">
+                    {% if item.iconImage %}<img src="{{ site[langKey].assetPrefix }}{{ root }}{{ item.iconImage }}" alt="{{ item.title }}" style="width: 100px; height: 100px;">{% else %}{{ item.icon }}{% endif %}
+                </div>
+                <div class="cases-content">
+                    <div class="cases-tags">
+                        {% for tag in item.tags %}<span class="tag{% if tag.primary %} primary{% endif %}">{{ tag.text }}</span>{% endfor %}
+                    </div>
+                    <h3 class="card-title">{{ item.title }}</h3>
+                    <p class="card-text">{{ item.excerpt }}</p>
+                    <a href="{{ root }}{{ item.link }}" class="btn btn-outline">{{ t.viewDetails }}</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if topics %}
+<!-- Topics -->
+<section style="background: var(--bg-secondary);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">{{ topicsTitle }}</h2>
+            <p class="section-subtitle">{{ topicsSubtitle }}</p>
+        </div>
+
+        <div class="grid grid-3">
+            {% for topic in topics %}
+            <div class="card animate-on-scroll">
+                <div class="card-icon">{{ topic.icon }}</div>
+                <h3 class="card-title">{{ topic.title }}</h3>
+                <p class="card-text">{{ topic.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if relatedPosts %}
+<!-- Related Blog Posts -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">{{ t.relatedPostsTitle }}</h2>
+            <p class="section-subtitle">{{ relatedPostsSubtitle }}</p>
+        </div>
+
+        <div class="grid {% if relatedPosts.length > 2 %}grid-3{% else %}grid-2{% endif %}">
+            {% for item in relatedPosts %}
+            <article class="blog-card animate-on-scroll">
+                <div class="blog-image {{ item.gradient }}">
+                    {% if item.iconImage %}<img src="{{ site[langKey].assetPrefix }}{{ root }}{{ item.iconImage }}" alt="{{ item.title }}" style="width: 100px; height: 100px;">{% else %}{{ item.icon }}{% endif %}
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span>📁 {{ item.category }}</span>
+                    </div>
+                    <h3 class="blog-title">{{ item.title }}</h3>
+                    <p class="blog-excerpt">{{ item.excerpt }}</p>
+                    <a href="{{ root }}{{ item.link }}" class="btn btn-outline">{{ t.readMore }}</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content animate-on-scroll">
+            <span class="cta-icon">{{ ctaIcon }}</span>
+            <h2 class="cta-title">{{ ctaHeading }}</h2>
+            <p class="cta-subtitle">{{ ctaText }}</p>
+            <div class="cta-buttons">
+                <a href="{{ root }}contact.html" class="btn-cta-primary">{{ t.ctaButton1 }}</a>
+                <a href="{{ root }}{{ ctaButton2Href or t.defaultCtaButton2Href }}" class="btn-cta-secondary">{{ ctaButton2Label or t.defaultCtaButton2 }}</a>
+            </div>
+        </div>
+    </div>
+</section>
