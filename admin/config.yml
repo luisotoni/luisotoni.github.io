@@ -2,9 +2,7 @@ backend:
   name: github
   repo: luisotoni/luisotoni.github.io
   branch: main
-  # Troque pela URL do seu Cloudflare Worker depois de publicá-lo
-  # (veja cloudflare-worker/README.md).
-  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  base_url: https://still-dust-c602.f2c5b6w6vg.workers.dev
   auth_endpoint: auth
 
 media_folder: "images"
