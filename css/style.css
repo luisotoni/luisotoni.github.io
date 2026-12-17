@@ -521,18 +521,6 @@ nav {
     flex: 1;
 }
 
-.hero-greeting {
-    color: var(--neon-violet);
-    font-size: 1.1rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background: rgba(46, 123, 238, 0.1);
-    border-radius: 25px;
-    border-left: 3px solid var(--neon-violet);
-}
-
 .hero h1 {
     font-size: clamp(2.5rem, 8vw, 4rem);
     font-weight: 700;
@@ -549,13 +537,6 @@ nav {
 @keyframes gradient-shift {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
-}
-
-.hero h2 {
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
 }
 
 .hero-stack {
@@ -1996,10 +1977,6 @@ footer {
 
     .hero-badges {
         display: none;
-    }
-
-    .hero-greeting {
-        display: inline-block;
     }
 
     .about-hero {
