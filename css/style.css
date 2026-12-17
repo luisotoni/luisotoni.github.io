@@ -220,13 +220,18 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 0;
     gap: 2rem;
+}
+
+nav.container {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
     transition: padding 0.3s ease;
 }
 
-header.scrolled nav {
-    padding: 0.75rem 0;
+header.scrolled nav.container {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
 }
 
 .logo {
