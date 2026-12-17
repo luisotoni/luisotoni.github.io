@@ -29,6 +29,51 @@ module.exports = function (eleventyConfig) {
         return typeof str === "string" && str.startsWith(prefix);
     });
 
+    // Blog post dates are stored as a plain ISO date (YYYY-MM-DD) in front
+    // matter and rendered per-language, in either the short listing-card
+    // style ("03 Set 2026" / "Sep 3, 2026") or the long article-header
+    // style ("10 de Novembro de 2025" / "November 10, 2025"). Built on
+    // Intl so no date-formatting dependency is needed; short month names
+    // are normalized to a 3-letter abbreviation since locales disagree on
+    // length/punctuation (pt-BR gives "nov.", es-ES gives "sept").
+    const DATE_LOCALES = { pt: "pt-BR", en: "en-US", es: "es-ES" };
+
+    function monthName(date, locale, style) {
+        let raw = new Intl.DateTimeFormat(locale, { month: style, timeZone: "UTC" }).format(date);
+        if (style === "short") {
+            raw = raw.replace(/\.$/, "").slice(0, 3);
+        }
+        return raw.charAt(0).toUpperCase() + raw.slice(1);
+    }
+
+    eleventyConfig.addFilter("formatDate", function (isoDate, langKey, style) {
+        // Front-matter YAML dates (and Eleventy's own `.date`) are already
+        // parsed into Date objects; only wrap plain "YYYY-MM-DD" strings.
+        const date = isoDate instanceof Date ? isoDate : new Date(`${isoDate}T00:00:00Z`);
+        const locale = DATE_LOCALES[langKey] || DATE_LOCALES.pt;
+        const day = date.getUTCDate();
+        const year = date.getUTCFullYear();
+
+        if (style === "short") {
+            const month = monthName(date, locale, "short");
+            return langKey === "en"
+                ? `${month} ${day}, ${year}`
+                : `${String(day).padStart(2, "0")} ${month} ${year}`;
+        }
+
+        const month = monthName(date, locale, "long");
+        return langKey === "en" ? `${month} ${day}, ${year}` : `${day} de ${month} de ${year}`;
+    });
+
+    // Blog posts live as Markdown files inside any "blog" folder (src/blog,
+    // src/en/blog, src/es/blog, ...), tagged implicitly by that location
+    // rather than a front-matter tag, so the CMS's "New post" workflow
+    // needs nothing beyond creating the file in the right place. The blog
+    // listing pages filter this by `langKey` and sort by `date` themselves.
+    eleventyConfig.addCollection("blogPosts", (api) =>
+        api.getFilteredByGlob("src/**/blog/*.md").sort((a, b) => b.date - a.date)
+    );
+
     // A single build-time date, reused for every page's sitemap <lastmod>
     // instead of hand-editing dates per entry.
     eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().split("T")[0]);

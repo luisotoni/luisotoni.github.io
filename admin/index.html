@@ -9,5 +9,75 @@
 </head>
 <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+    // Blog posts exist as separate files per language (blog_pt/blog_en/blog_es),
+    // sharing the same filename/slug by convention. There's no built-in way to
+    // tell, from one language's entry screen, which entry is its translation
+    // in the other two - this adds a small read-only field with direct links,
+    // derived from the URL hash alone (not from CMS internals) so a bug in
+    // Decap's widget prop surface can't take down the rest of the editor.
+    (function () {
+        try {
+            if (!window.CMS || !window.h || !window.createClass) return;
+
+            var SIBLINGS = {
+                blog_pt: [["en", "blog_en", "Inglês"], ["es", "blog_es", "Espanhol"]],
+                blog_en: [["pt", "blog_pt", "Portuguese"], ["es", "blog_es", "Spanish"]],
+                blog_es: [["pt", "blog_pt", "Portugués"], ["en", "blog_en", "Inglés"]],
+            };
+
+            var SiblingLinksControl = window.createClass({
+                render: function () {
+                    try {
+                        var hash = window.location.hash || "";
+                        var match = hash.match(/collections\/([^/]+)\/entries\/([^/]+)/);
+                        if (!match) {
+                            return window.h("div", { style: { color: "#888", fontSize: "0.9rem" } }, "Salve o post para ver os links.");
+                        }
+                        var collection = match[1];
+                        var slug = decodeURIComponent(match[2]);
+                        var siblings = SIBLINGS[collection];
+                        if (!siblings || !siblings.length) {
+                            return window.h("div");
+                        }
+                        return window.h(
+                            "div",
+                            { style: { display: "flex", gap: "0.75rem", flexWrap: "wrap" } },
+                            siblings.map(function (s) {
+                                var targetCollection = s[1];
+                                var label = s[2];
+                                var url = "#/collections/" + targetCollection + "/entries/" + slug;
+                                return window.h(
+                                    "a",
+                                    {
+                                        key: targetCollection,
+                                        href: url,
+                                        style: {
+                                            display: "inline-block",
+                                            padding: "0.5rem 1rem",
+                                            border: "1px solid #c7c7c7",
+                                            borderRadius: "6px",
+                                            textDecoration: "none",
+                                            color: "#1565c0",
+                                            fontSize: "0.9rem",
+                                        },
+                                    },
+                                    "\u2192 " + label
+                                );
+                            })
+                        );
+                    } catch (innerError) {
+                        return window.h("div", { style: { color: "#c0392b", fontSize: "0.9rem" } }, "Não foi possível montar os links.");
+                    }
+                },
+            });
+
+            window.CMS.registerWidget("sibling_links", SiblingLinksControl);
+        } catch (outerError) {
+            // Never let a problem here affect the rest of the admin panel.
+            console.error("sibling_links widget failed to register", outerError);
+        }
+    })();
+    </script>
 </body>
 </html>

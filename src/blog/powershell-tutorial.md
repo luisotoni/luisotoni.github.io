@@ -1,12 +1,19 @@
 ---
-layout: layouts/base.njk
+layout: layouts/post.njk
 langKey: pt
 active: blog
 root: "../"
 path: blog/powershell-tutorial.html
 title: "PowerShell para Administradores: Do Básico ao Avançado - Luís Otoni"
+headline: "PowerShell para Administradores: Do Básico ao Avançado"
 description: "Tutorial completo de PowerShell focado em administração de sistemas Microsoft. Scripts práticos, exemplos reais e melhores práticas."
+excerpt: "Tutorial completo de PowerShell focado em administração de sistemas Microsoft. Scripts práticos e exemplos reais."
 keywords: "PowerShell, Scripting, Windows Administration, Azure PowerShell, Microsoft 365 PowerShell, Automation"
+date: 2025-11-01
+readTime: 20
+categorySlug: tutorial
+tags: ["PowerShell", "Scripting", "Tutorial"]
+icon: "📝"
 jsonld: |
   <script type="application/ld+json">
   {
@@ -34,57 +41,27 @@ jsonld: |
   }
   </script>
 ---
-<!-- Article Header -->
-<section class="article-header">
-    <div class="container-narrow">
-        <div class="cases-tags mb-3" style="justify-content: center;">
-            <span class="tag primary">PowerShell</span>
-            <span class="tag">Scripting</span>
-            <span class="tag">Tutorial</span>
-        </div>
-        <h1 class="article-title">PowerShell para Administradores: Do Básico ao Avançado</h1>
-        <div class="article-meta">
-            <span>👤 Luís Otoni</span>
-            <span>📅 01 de Novembro de 2025</span>
-            <span>⏱️ 20 min de leitura</span>
-            <span>📁 Tutorial</span>
-        </div>
-    </div>
-</section>
+PowerShell é a ferramenta mais poderosa no arsenal de um administrador Microsoft. Desde automação de tarefas simples até gerenciamento complexo de Azure e Microsoft 365, dominar PowerShell multiplica sua produtividade. Neste tutorial completo, vou guiá-lo do básico ao avançado com exemplos práticos.
 
-<!-- Article Content -->
-<article class="article-content">
-    <p>
-        PowerShell é a ferramenta mais poderosa no arsenal de um administrador Microsoft.
-        Desde automação de tarefas simples até gerenciamento complexo de Azure e Microsoft 365,
-        dominar PowerShell multiplica sua produtividade. Neste tutorial completo, vou guiá-lo
-        do básico ao avançado com exemplos práticos.
-    </p>
+## 1. Fundamentos do PowerShell
 
-    <h2>1. Fundamentos do PowerShell</h2>
+### O Que é PowerShell?
 
-    <h3>O Que é PowerShell?</h3>
-    <p>
-        PowerShell é uma linguagem de scripting e shell de linha de comando desenvolvida pela
-        Microsoft. Diferente de shells tradicionais que trabalham com texto, PowerShell trabalha
-        com <strong>objetos</strong>, o que a torna muito mais poderosa.
-    </p>
+PowerShell é uma linguagem de scripting e shell de linha de comando desenvolvida pela Microsoft. Diferente de shells tradicionais que trabalham com texto, PowerShell trabalha com **objetos**, o que a torna muito mais poderosa.
 
-    <h3>Versões do PowerShell</h3>
-    <ul>
-        <li><strong>Windows PowerShell 5.1:</strong> Incluído no Windows, usa .NET Framework</li>
-        <li><strong>PowerShell 7+:</strong> Cross-platform (Windows, Linux, macOS), usa .NET Core</li>
-    </ul>
-    <p>
-        <strong>Recomendação:</strong> Use PowerShell 7 para novos scripts. Instale via
-        <code>winget install Microsoft.PowerShell</code>
-    </p>
+### Versões do PowerShell
 
-    <h3>Primeiros Comandos</h3>
-    <p>
-        PowerShell usa o padrão <strong>Verb-Noun</strong> para comandos (chamados cmdlets):
-    </p>
-    <pre><code># Listar processos
+- **Windows PowerShell 5.1:** Incluído no Windows, usa .NET Framework
+- **PowerShell 7+:** Cross-platform (Windows, Linux, macOS), usa .NET Core
+
+**Recomendação:** Use PowerShell 7 para novos scripts. Instale via `winget install Microsoft.PowerShell`
+
+### Primeiros Comandos
+
+PowerShell usa o padrão **Verb-Noun** para comandos (chamados cmdlets):
+
+```powershell
+# Listar processos
 Get-Process
 
 # Listar serviços
@@ -94,25 +71,30 @@ Get-Service
 Get-Help Get-Process -Full
 
 # Descobrir comandos disponíveis
-Get-Command -Verb Get -Noun *Service*</code></pre>
+Get-Command -Verb Get -Noun *Service*
+```
 
-    <h3>Pipeline - O Poder do PowerShell</h3>
-    <p>
-        O pipeline (<code>|</code>) passa objetos de um comando para outro:
-    </p>
-    <pre><code># Listar processos consumindo mais de 100MB de memória
+### Pipeline - O Poder do PowerShell
+
+O pipeline (`|`) passa objetos de um comando para outro:
+
+```powershell
+# Listar processos consumindo mais de 100MB de memória
 Get-Process | Where-Object {$_.WorkingSet64 -gt 100MB}
 
 # Parar serviços que começam com "Print"
 Get-Service -Name Print* | Stop-Service
 
 # Exportar usuários do AD para CSV
-Get-ADUser -Filter * | Select-Object Name, Email | Export-Csv users.csv</code></pre>
+Get-ADUser -Filter * | Select-Object Name, Email | Export-Csv users.csv
+```
 
-    <h2>2. Variáveis e Tipos de Dados</h2>
+## 2. Variáveis e Tipos de Dados
 
-    <h3>Declarando Variáveis</h3>
-    <pre><code># Variáveis simples
+### Declarando Variáveis
+
+```powershell
+# Variáveis simples
 $nome = "Luís Otoni"
 $idade = 35
 $ativo = $true
@@ -129,10 +111,13 @@ $usuario = @{
 
 # Acessando valores
 $usuario.Nome
-$servidores[0]</code></pre>
+$servidores[0]
+```
 
-    <h3>Tipos Especiais</h3>
-    <pre><code># Strings multilinha (here-string)
+### Tipos Especiais
+
+```powershell
+# Strings multilinha (here-string)
 $script = @"
 Este é um texto
 com múltiplas linhas
@@ -142,12 +127,15 @@ e preserva a formatação
 # Datas
 $hoje = Get-Date
 $amanha = $hoje.AddDays(1)
-$formatado = $hoje.ToString("dd/MM/yyyy")</code></pre>
+$formatado = $hoje.ToString("dd/MM/yyyy")
+```
 
-    <h2>3. Estruturas de Controle</h2>
+## 3. Estruturas de Controle
 
-    <h3>Condicionais</h3>
-    <pre><code># If/ElseIf/Else
+### Condicionais
+
+```powershell
+# If/ElseIf/Else
 $disco = Get-Volume -DriveLetter C
 if ($disco.SizeRemaining -lt 10GB) {
     Write-Warning "Disco C com pouco espaço!"
@@ -163,10 +151,13 @@ switch ($diaSemana) {
     "Monday"    { Write-Host "Início da semana!" }
     "Friday"    { Write-Host "Sextou!" }
     default     { Write-Host "Dia normal" }
-}</code></pre>
+}
+```
 
-    <h3>Loops</h3>
-    <pre><code># ForEach
+### Loops
+
+```powershell
+# ForEach
 $servidores = @("Server01", "Server02", "Server03")
 foreach ($servidor in $servidores) {
     Test-Connection -ComputerName $servidor -Count 1
@@ -187,12 +178,15 @@ $contador = 0
 while ($contador -lt 5) {
     Write-Host "Contador: $contador"
     $contador++
-}</code></pre>
+}
+```
 
-    <h2>4. Funções e Scripts</h2>
+## 4. Funções e Scripts
 
-    <h3>Criando Funções</h3>
-    <pre><code># Função básica
+### Criando Funções
+
+```powershell
+# Função básica
 function Get-DiskSpace {
     Get-Volume | Select-Object DriveLetter,
         @{N='SizeGB';E={[math]::Round($_.Size/1GB,2)}},
@@ -229,10 +223,13 @@ function Test-ServerConnection {
 }
 
 # Usando a função
-Test-ServerConnection -ServerName "server01.empresa.com" -Port 443</code></pre>
+Test-ServerConnection -ServerName "server01.empresa.com" -Port 443
+```
 
-    <h3>Scripts com Parâmetros</h3>
-    <pre><code># No início do arquivo .ps1
+### Scripts com Parâmetros
+
+```powershell
+# No início do arquivo .ps1
 param(
     [Parameter(Mandatory=$true)]
     [string]$InputFile,
@@ -253,12 +250,15 @@ param(
 
     [ValidateRange(1, 100)]
     [int]$MaxItems = 50
-)</code></pre>
+)
+```
 
-    <h2>5. Tratamento de Erros</h2>
+## 5. Tratamento de Erros
 
-    <h3>Try/Catch/Finally</h3>
-    <pre><code>try {
+### Try/Catch/Finally
+
+```powershell
+try {
     # Código que pode falhar
     $content = Get-Content -Path "C:\arquivo.txt" -ErrorAction Stop
     Write-Host "Arquivo lido com sucesso"
@@ -269,22 +269,28 @@ param(
 } finally {
     # Sempre executa, mesmo com erro
     Write-Host "Operação finalizada"
-}</code></pre>
+}
+```
 
-    <h3>ErrorAction e ErrorVariable</h3>
-    <pre><code># Continuar mesmo com erros
+### ErrorAction e ErrorVariable
+
+```powershell
+# Continuar mesmo com erros
 Get-ChildItem -Path "C:\Pasta" -ErrorAction SilentlyContinue
 
 # Capturar erros em variável
 Get-Service -Name "ServicoInexistente" -ErrorAction SilentlyContinue -ErrorVariable erros
 if ($erros) {
     Write-Warning "Houve erros: $erros"
-}</code></pre>
+}
+```
 
-    <h2>6. Trabalhando com Active Directory</h2>
+## 6. Trabalhando com Active Directory
 
-    <h3>Módulo AD</h3>
-    <pre><code># Importar módulo (necessário RSAT instalado)
+### Módulo AD
+
+```powershell
+# Importar módulo (necessário RSAT instalado)
 Import-Module ActiveDirectory
 
 # Buscar usuários
@@ -307,12 +313,15 @@ Add-ADGroupMember -Identity "GrupoTI" -Members "msantos"
 # Buscar computadores inativos (90+ dias)
 $dataLimite = (Get-Date).AddDays(-90)
 Get-ADComputer -Filter {LastLogonDate -lt $dataLimite} -Properties LastLogonDate |
-    Select-Object Name, LastLogonDate</code></pre>
+    Select-Object Name, LastLogonDate
+```
 
-    <h2>7. PowerShell para Azure</h2>
+## 7. PowerShell para Azure
 
-    <h3>Conectando ao Azure</h3>
-    <pre><code># Instalar módulo Azure
+### Conectando ao Azure
+
+```powershell
+# Instalar módulo Azure
 Install-Module -Name Az -Scope CurrentUser
 
 # Conectar (abre browser para autenticação)
@@ -322,10 +331,13 @@ Connect-AzAccount
 Get-AzSubscription
 
 # Selecionar subscription
-Set-AzContext -SubscriptionId "xxxx-xxxx-xxxx"</code></pre>
+Set-AzContext -SubscriptionId "xxxx-xxxx-xxxx"
+```
 
-    <h3>Gerenciando Recursos Azure</h3>
-    <pre><code># Listar VMs
+### Gerenciando Recursos Azure
+
+```powershell
+# Listar VMs
 Get-AzVM | Select-Object Name, ResourceGroupName, Location
 
 # Iniciar/Parar VMs
@@ -337,12 +349,15 @@ New-AzResourceGroup -Name "RG-Teste" -Location "brazilsouth"
 
 # Obter métricas de VM
 Get-AzMetric -ResourceId "/subscriptions/.../Microsoft.Compute/virtualMachines/VM01" `
-    -MetricName "Percentage CPU" -TimeGrain 00:05:00</code></pre>
+    -MetricName "Percentage CPU" -TimeGrain 00:05:00
+```
 
-    <h2>8. PowerShell para Microsoft 365</h2>
+## 8. PowerShell para Microsoft 365
 
-    <h3>Conectando aos Serviços</h3>
-    <pre><code># Instalar módulos necessários
+### Conectando aos Serviços
+
+```powershell
+# Instalar módulos necessários
 Install-Module Microsoft.Graph -Scope CurrentUser
 Install-Module ExchangeOnlineManagement -Scope CurrentUser
 
@@ -350,10 +365,13 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 Connect-MgGraph -Scopes "User.Read.All", "Group.ReadWrite.All"
 
 # Conectar ao Exchange Online
-Connect-ExchangeOnline -UserPrincipalName admin@empresa.com</code></pre>
+Connect-ExchangeOnline -UserPrincipalName admin@empresa.com
+```
 
-    <h3>Gerenciando Usuários M365</h3>
-    <pre><code># Listar todos os usuários
+### Gerenciando Usuários M365
+
+```powershell
+# Listar todos os usuários
 Get-MgUser -All | Select-Object DisplayName, UserPrincipalName, AccountEnabled
 
 # Criar novo usuário
@@ -372,10 +390,13 @@ New-MgUser -DisplayName "João Silva" `
 $userId = (Get-MgUser -UserId "jsilva@empresa.onmicrosoft.com").Id
 $skuId = (Get-MgSubscribedSku | Where-Object SkuPartNumber -eq "ENTERPRISEPACK").SkuId
 
-Set-MgUserLicense -UserId $userId -AddLicenses @{SkuId = $skuId} -RemoveLicenses @()</code></pre>
+Set-MgUserLicense -UserId $userId -AddLicenses @{SkuId = $skuId} -RemoveLicenses @()
+```
 
-    <h3>Gerenciando Exchange Online</h3>
-    <pre><code># Listar mailboxes
+### Gerenciando Exchange Online
+
+```powershell
+# Listar mailboxes
 Get-EXOMailbox | Select-Object DisplayName, PrimarySmtpAddress, RecipientTypeDetails
 
 # Criar shared mailbox
@@ -390,12 +411,15 @@ Get-EXOMailbox -ResultSize Unlimited |
     Get-EXOMailboxStatistics |
     Select-Object DisplayName, TotalItemSize, ItemCount |
     Sort-Object TotalItemSize -Descending |
-    Export-Csv "MailboxSizes.csv"</code></pre>
+    Export-Csv "MailboxSizes.csv"
+```
 
-    <h2>9. Scripts Práticos do Dia a Dia</h2>
+## 9. Scripts Práticos do Dia a Dia
 
-    <h3>Relatório de Espaço em Disco</h3>
-    <pre><code>function Get-DiskReport {
+### Relatório de Espaço em Disco
+
+```powershell
+function Get-DiskReport {
     param(
         [string[]]$ComputerName = $env:COMPUTERNAME
     )
@@ -418,10 +442,13 @@ Get-EXOMailbox -ResultSize Unlimited |
 # Uso
 Get-DiskReport -ComputerName "Server01", "Server02" |
     Where-Object PercentFree -lt 20 |
-    Format-Table</code></pre>
+    Format-Table
+```
 
-    <h3>Backup de Group Policy Objects</h3>
-    <pre><code>function Backup-AllGPOs {
+### Backup de Group Policy Objects
+
+```powershell
+function Backup-AllGPOs {
     param(
         [string]$BackupPath = "C:\GPOBackups"
     )
@@ -442,10 +469,13 @@ Get-DiskReport -ComputerName "Server01", "Server02" |
     Write-Host "`nBackups salvos em: $backupFolder"
 }
 
-Backup-AllGPOs</code></pre>
+Backup-AllGPOs
+```
 
-    <h3>Monitoramento de Serviços Críticos</h3>
-    <pre><code>$servicosCriticos = @(
+### Monitoramento de Serviços Críticos
+
+```powershell
+$servicosCriticos = @(
     "W3SVC",      # IIS
     "MSSQLSERVER", # SQL Server
     "Spooler"      # Print Spooler
@@ -469,85 +499,42 @@ if ($servicosParados) {
 
     # Enviar email de alerta
     # Send-MailMessage ...
-}</code></pre>
+}
+```
 
-    <h2>10. Melhores Práticas</h2>
+## 10. Melhores Práticas
 
-    <h3>Estilo de Código</h3>
-    <ul>
-        <li>Use nomes descritivos para variáveis e funções</li>
-        <li>Comente código complexo</li>
-        <li>Use <code>-WhatIf</code> para testar antes de executar mudanças</li>
-        <li>Prefira cmdlets nativos a comandos externos</li>
-        <li>Use <code>-ErrorAction Stop</code> com try/catch</li>
-    </ul>
+### Estilo de Código
 
-    <h3>Segurança</h3>
-    <ul>
-        <li>Nunca hardcode senhas em scripts</li>
-        <li>Use <code>Get-Credential</code> ou Azure Key Vault</li>
-        <li>Assine scripts com certificado de código</li>
-        <li>Configure Execution Policy adequadamente</li>
-    </ul>
+- Use nomes descritivos para variáveis e funções
+- Comente código complexo
+- Use `-WhatIf` para testar antes de executar mudanças
+- Prefira cmdlets nativos a comandos externos
+- Use `-ErrorAction Stop` com try/catch
 
-    <h3>Performance</h3>
-    <ul>
-        <li>Use <code>-Filter</code> ao invés de <code>Where-Object</code> quando possível</li>
-        <li>Evite loops quando pipeline resolve</li>
-        <li>Use <code>[System.Collections.ArrayList]</code> para grandes coleções</li>
-        <li>Considere jobs paralelos para tarefas independentes</li>
-    </ul>
+### Segurança
 
-    <h2>Recursos para Continuar Aprendendo</h2>
-    <ul>
-        <li><strong>Microsoft Learn:</strong> Cursos gratuitos de PowerShell</li>
-        <li><strong>PowerShell Gallery:</strong> Módulos e scripts da comunidade</li>
-        <li><strong>GitHub:</strong> Repositórios com scripts de exemplo</li>
-        <li><strong>Get-Help:</strong> Documentação integrada (use <code>Update-Help</code>)</li>
-    </ul>
+- Nunca hardcode senhas em scripts
+- Use `Get-Credential` ou Azure Key Vault
+- Assine scripts com certificado de código
+- Configure Execution Policy adequadamente
 
-    <h2>Conclusão</h2>
-    <p>
-        PowerShell é uma habilidade essencial para qualquer administrador Microsoft.
-        Este tutorial cobriu os fundamentos, mas PowerShell é vasto - continue praticando,
-        automatizando tarefas do dia a dia, e explorando novos módulos.
-    </p>
-    <p>
-        <strong>Dica final:</strong> Comece automatizando uma tarefa que você faz
-        manualmente toda semana. O tempo investido em aprender retornará multiplicado
-        em produtividade.
-    </p>
-</article>
+### Performance
 
-<!-- Article CTA -->
-<section>
-    <div class="container-narrow">
-        <div class="article-cta animate-on-scroll">
-            <div class="article-cta-icon">💡</div>
-            <h3>Precisa de Ajuda com Este Tema?</h3>
-            <p>Posso ajudar sua empresa a implementar essas soluções de forma profissional e eficiente.</p>
-            <a href="../contact.html" class="btn btn-primary">Falar com Especialista</a>
-        </div>
-    </div>
-</section>
+- Use `-Filter` ao invés de `Where-Object` quando possível
+- Evite loops quando pipeline resolve
+- Use `[System.Collections.ArrayList]` para grandes coleções
+- Considere jobs paralelos para tarefas independentes
 
-<!-- Share Buttons -->
-<section>
-    <div class="container-narrow">
-        <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--text-primary);">
-            Compartilhe este artigo
-        </h3>
-        <div class="share-buttons">
-            <button class="share-btn" data-platform="twitter">🐦 Twitter</button>
-            <button class="share-btn" data-platform="linkedin">💼 LinkedIn</button>
-            <button class="share-btn" data-platform="facebook">👍 Facebook</button>
-        </div>
-    </div>
-</section>
+## Recursos para Continuar Aprendendo
 
-<!-- Back to Blog -->
-<section>
-    <div class="container text-center">
-        <a href="../blog.html" class="btn btn-outline">← Voltar ao Blog</a>
-    </div>
-</section>
+- **Microsoft Learn:** Cursos gratuitos de PowerShell
+- **PowerShell Gallery:** Módulos e scripts da comunidade
+- **GitHub:** Repositórios com scripts de exemplo
+- **Get-Help:** Documentação integrada (use `Update-Help`)
+
+## Conclusão
+
+PowerShell é uma habilidade essencial para qualquer administrador Microsoft. Este tutorial cobriu os fundamentos, mas PowerShell é vasto - continue praticando, automatizando tarefas do dia a dia, e explorando novos módulos.
+
+**Dica final:** Comece automatizando uma tarefa que você faz manualmente toda semana. O tempo investido em aprender retornará multiplicado em produtividade.
