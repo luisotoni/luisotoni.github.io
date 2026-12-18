@@ -153,6 +153,15 @@ layout: layouts/base.njk
 </section>
 {% endif %}
 
+{% if content | trim %}
+<!-- Extra free-form content -->
+<section>
+    <div class="container-narrow article-content">
+        {{ content | safe }}
+    </div>
+</section>
+{% endif %}
+
 <!-- CTA -->
 <section class="cta-section">
     <div class="container">
